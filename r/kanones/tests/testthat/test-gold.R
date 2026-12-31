@@ -1,7 +1,7 @@
 test_that("every row of the gold set reads as the Python package and the gold set say", {
   gold <- utils::read.csv(gold_path(), colClasses = "character", encoding = "UTF-8", na.strings = character())
   expect_gte(nrow(gold), 200)
-  r <- kn_read(gold$text)
+  r <- kn_dates(gold$text)
   num <- function(x) ifelse(is.na(x), "", kanones:::.num_vec(x))
   got <- data.frame(status = r$status, start = num(r$start), end = num(r$end), label = r$label,
                     rules = r$rules, stringsAsFactors = FALSE)

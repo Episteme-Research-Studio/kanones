@@ -1,9 +1,10 @@
-"""End-to-end test in a real OpenRefine: the date column of the gold set, read through the service.
+"""End-to-end test in a real OpenRefine: both gold sets, read through the service.
 
-It does what a user does: starts ``kanones serve``, creates an OpenRefine project from
-the gold set, adds a column by fetching ``/read?text=...`` for each date, parses the label
-and status out of the JSON with GREL, exports the project, and compares every row with
-the gold set. It starts OpenRefine (headless) and the service, and stops both at the end.
+It does what a user does: starts ``kanones serve``, creates one OpenRefine project from
+the dates gold set and one from the measures gold set, adds a column by fetching
+``/date?text=...`` or ``/measure?text=...`` for each row, parses the fields out of the
+JSON with GREL, exports each project, and compares every row with its gold set. It starts
+OpenRefine (headless) and the service, and stops both at the end.
 
     python tests/openrefine/run_openrefine.py --refine /path/to/openrefine-3.10.1
 
@@ -27,7 +28,9 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-GOLD = Path(__file__).resolve().parents[1] / "data" / "gold.csv"
+DATA = Path(__file__).resolve().parents[1] / "data"
+GOLD = DATA / "gold.csv"
+GOLD_MEASURES = DATA / "gold_measures.csv"
 NO_PROXY = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
@@ -65,6 +68,13 @@ def multipart(fields: dict[str, str], file_field: str, path: Path) -> tuple[byte
     return b"".join(out), f"multipart/form-data; boundary={b}"
 
 
+def same(field: str, value: str) -> str:
+    """Bring a number to six significant figures, so JSON and the gold set compare alike."""
+    if field in ("low", "high") and value:
+        return f"{float(value):.6g}"
+    return value
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -75,13 +85,6 @@ def main() -> int:
     a = ap.parse_args()
 
     tmp = Path(tempfile.mkdtemp(prefix="tm-openrefine-"))
-    with GOLD.open(encoding="utf-8", newline="") as fh:
-        gold = list(csv.DictReader(fh))
-    dates = tmp / "dates.csv"
-    with dates.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["n", "date"])
-        w.writerows([i, r["text"]] for i, r in enumerate(gold))
     service = f"http://127.0.0.1:{a.service_port}"
     refine = f"http://127.0.0.1:{a.refine_port}"
     env = {k: v for k, v in os.environ.items() if k != "JAVA_TOOL_OPTIONS"}
@@ -153,80 +156,92 @@ def main() -> int:
                 "storeBlankCellsAsNulls": False,
             }
         )
-        body, ctype = multipart(
-            {"project-name": "kanones-e2e", "format": "text/line-based/*sv", "options": opts},
-            "project-file",
-            dates,
-        )
-        req = urllib.request.Request(
-            f"{refine}/command/core/create-project-from-upload?csrf_token={token()}",
-            data=body,
-            headers={"Content-Type": ctype},
-        )
-        with NO_PROXY.open(req, timeout=60) as r:
-            project = urllib.parse.parse_qs(urllib.parse.urlparse(r.url).query)["project"][0]
-        print(f"project {project}: {len(gold)} dates")
 
-        t1 = time.time()
-        post(
-            "add-column-by-fetching-urls",
-            project,
-            {
-                "baseColumnName": "date",
-                "newColumnName": "kanones",
-                "columnInsertIndex": "2",
-                "urlExpression": f'grel:"{service}/read?text=" + escape(value, "url")',
-                "onError": "store-error",
-                "delay": "0",
-                "cacheResponses": "true",
-                "httpHeaders": "[]",
-            },
-        )
-        idle(project)
-        print(f"fetched {len(gold)} readings in {time.time() - t1:.0f} s")
-        for name, field in (("label", "label"), ("status", "status"), ("start", "start"), ("rules", "rules")):
-            expr = f'grel:with(value.parseJson()["{field}"], x, if(isNull(x), "", x.toString()))'
+        def check(gold_path: Path, endpoint: str, fields: tuple[str, ...]) -> bool:
+            with gold_path.open(encoding="utf-8", newline="") as fh:
+                gold = list(csv.DictReader(fh))
+            src = tmp / f"{endpoint}.csv"
+            with src.open("w", encoding="utf-8", newline="") as fh:
+                w = csv.writer(fh, lineterminator="\n")
+                w.writerow(["n", "text"])
+                w.writerows([i, r["text"]] for i, r in enumerate(gold))
+            body, ctype = multipart(
+                {"project-name": f"kanones-{endpoint}", "format": "text/line-based/*sv", "options": opts},
+                "project-file",
+                src,
+            )
+            req = urllib.request.Request(
+                f"{refine}/command/core/create-project-from-upload?csrf_token={token()}",
+                data=body,
+                headers={"Content-Type": ctype},
+            )
+            with NO_PROXY.open(req, timeout=60) as r:
+                project = urllib.parse.parse_qs(urllib.parse.urlparse(r.url).query)["project"][0]
+            t1 = time.time()
             post(
-                "add-column",
+                "add-column-by-fetching-urls",
                 project,
                 {
-                    "baseColumnName": "kanones",
-                    "newColumnName": name,
-                    "columnInsertIndex": "3",
-                    "expression": expr,
-                    "onError": "set-to-blank",
+                    "baseColumnName": "text",
+                    "newColumnName": "kanones",
+                    "columnInsertIndex": "2",
+                    "urlExpression": f'grel:"{service}/{endpoint}?text=" + escape(value, "url")',
+                    "onError": "store-error",
+                    "delay": "0",
+                    "cacheResponses": "true",
+                    "httpHeaders": "[]",
                 },
             )
             idle(project)
+            print(f"/{endpoint}: fetched {len(gold)} readings in {time.time() - t1:.0f} s")
+            for field in fields:
+                post(
+                    "add-column",
+                    project,
+                    {
+                        "baseColumnName": "kanones",
+                        "newColumnName": f"kn_{field}",
+                        "columnInsertIndex": "3",
+                        "expression": f'grel:with(value.parseJson()["{field}"], x, '
+                        'if(isNull(x), "", x.toString()))',
+                        "onError": "set-to-blank",
+                    },
+                )
+                idle(project)
+            exported = http(
+                f"{refine}/command/core/export-rows/kanones.csv?csrf_token={token()}",
+                urllib.parse.urlencode(
+                    {
+                        "project": project,
+                        "format": "csv",
+                        "engine": json.dumps({"facets": [], "mode": "row-based"}),
+                    }
+                ).encode(),
+                {"Content-Type": "application/x-www-form-urlencoded"},
+            ).decode("utf-8")
+            got = list(csv.DictReader(io.StringIO(exported)))
+            if len(got) != len(gold):
+                print(f"exported {len(got)} rows, expected {len(gold)}")
+                return False
+            bad = 0
+            for g, row in zip(gold, got, strict=True):
+                want = tuple(same(f, g[f]) for f in fields)
+                have = tuple(same(f, row[f"kn_{f}"]) for f in fields)
+                if want != have:
+                    bad += 1
+                    print(f"  MISMATCH {g['text']!r}: want {want}, OpenRefine has {have}")
+            print(
+                f"/{endpoint}: {len(got)} rows through OpenRefine {version}: "
+                f"{len(got) - bad} as the gold set says, {bad} not"
+            )
+            return bad == 0
 
-        exported = http(
-            f"{refine}/command/core/export-rows/kanones.csv?csrf_token={token()}",
-            urllib.parse.urlencode(
-                {
-                    "project": project,
-                    "format": "csv",
-                    "engine": json.dumps({"facets": [], "mode": "row-based"}),
-                }
-            ).encode(),
-            {"Content-Type": "application/x-www-form-urlencoded"},
-        ).decode("utf-8")
-        got = list(csv.DictReader(io.StringIO(exported)))
-        if len(got) != len(gold):
-            print(exported[:600])
-            print(f"exported {len(got)} rows, expected {len(gold)}")
-            return 1
-        bad = 0
-        for g, row in zip(gold, got, strict=True):
-            want = (g["status"], g["label"], g["start"], g["rules"])
-            have = (row["status"], row["label"], row["start"], row["rules"])
-            if want != have:
-                bad += 1
-                print(f"  MISMATCH {g['text']!r}: want {want}, OpenRefine has {have}")
-        print(
-            f"\n{len(got)} rows through OpenRefine {version}: "
-            f"{len(got) - bad} as the gold set says, {bad} not"
+        ok = check(GOLD, "date", ("status", "label", "start", "rules"))
+        ok = (
+            check(GOLD_MEASURES, "measure", ("status", "low", "high", "unit", "system", "dimension", "rules"))
+            and ok
         )
-        return 0 if bad == 0 and len(got) == len(gold) else 1
+        return 0 if ok else 1
     finally:
         for p in procs:
             p.terminate()

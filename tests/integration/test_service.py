@@ -40,7 +40,7 @@ def test_binds_to_localhost_only(base: str) -> None:
 
 
 def test_read(base: str) -> None:
-    code, body = get(f"{base}/read?text={urllib.parse.quote('c. 350 BC')}")
+    code, body = get(f"{base}/date?text={urllib.parse.quote('c. 350 BC')}")
     assert code == 200
     assert (body["start"], body["end"], body["label"]) == (-360, -340, "360–340 BC")
     assert body["rules"] == "T01 T03"
@@ -48,7 +48,7 @@ def test_read(base: str) -> None:
 
 
 def test_read_ambiguous_lists_readings(base: str) -> None:
-    _, body = get(f"{base}/read?text={urllib.parse.quote('4th c.')}")
+    _, body = get(f"{base}/date?text={urllib.parse.quote('4th c.')}")
     assert body["status"] == "ambiguous"
     assert body["readings"] == "400–301 BC | AD 301–400"
     assert (body["start"], body["end"]) == (None, None)
@@ -57,7 +57,7 @@ def test_read_ambiguous_lists_readings(base: str) -> None:
 def test_fields_are_the_csv_columns(base: str) -> None:
     from kanones import COLUMNS
 
-    _, body = get(f"{base}/read?text=350")
+    _, body = get(f"{base}/date?text=350")
     assert list(body) == ["text", *COLUMNS]
 
 
@@ -68,6 +68,21 @@ def test_info(base: str) -> None:
     assert "circa_years = 10" in str(body["settings"])
 
 
+def test_measure(base: str) -> None:
+    code, body = get(f"{base}/measure?text={urllib.parse.quote('3 Attic stades')}")
+    assert code == 200
+    assert (body["low"], body["unit"], body["label"], body["rules"]) == (
+        pytest.approx(529.2),
+        "m",
+        "529.2–532.8 m",
+        "M01 M03 M09",
+    )
+    from kanones.measures.read import COLUMNS as M
+
+    assert list(body) == ["text", *M]
+
+
 def test_missing_text_and_unknown_path(base: str) -> None:
-    assert get(f"{base}/read")[0] == 400
+    assert get(f"{base}/date")[0] == 400
+    assert get(f"{base}/measure")[0] == 400
     assert get(f"{base}/nothing")[0] == 404

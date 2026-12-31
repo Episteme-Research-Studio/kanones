@@ -28,6 +28,13 @@ _CHOICES: dict[str, tuple[str, ...]] = {
 }
 
 
+_MEASURE_SYSTEMS: dict[str, tuple[str, ...]] = {
+    "length": ("attic", "doric", "olympic", "roman", "samian"),
+    "volume": ("attic", "roman"),
+    "weight": ("aeginetan", "attic", "chian", "corinthian", "roman"),
+}
+
+
 @dataclass(frozen=True)
 class Settings:
     """How Kanones reads the conventions on which scholars differ.
@@ -40,6 +47,11 @@ class Settings:
         split_year: Whether 366/5 is an Attic civic year or simply one of two years (T12).
         open_inclusive: Whether "after 366 BC" includes 366 BC itself (T11).
         periods: A CSV of named periods replacing the built-in table, or None (T14).
+        circa_percent: Per cent added on each side of a measure written with "c." (M06).
+        length_system: The standard for lengths and areas written without one, or None (M10).
+        volume_system: The standard for volumes written without one, or None (M10).
+        weight_system: The standard for weights written without one, or None (M10).
+        standards: A CSV replacing the built-in standards' values, or None (M09).
     """
 
     circa_years: int = 25
@@ -49,6 +61,11 @@ class Settings:
     split_year: Split = "attic"
     open_inclusive: bool = True
     periods: str | None = None
+    circa_percent: int = 10
+    length_system: str | None = None
+    volume_system: str | None = None
+    weight_system: str | None = None
+    standards: str | None = None
 
     def __post_init__(self) -> None:
         """Check every value, naming the setting at fault."""
@@ -68,8 +85,17 @@ class Settings:
                 raise InputError(f"{name} must be one of {', '.join(allowed)}, not {value!r}")
         if not isinstance(self.open_inclusive, bool):
             raise InputError(f"open_inclusive must be true or false, not {self.open_inclusive!r}")
-        if self.periods is not None and not isinstance(self.periods, str):
-            raise InputError(f"periods must be the path of a CSV file, not {self.periods!r}")
+        for name in ("periods", "standards"):
+            value = getattr(self, name)
+            if value is not None and not isinstance(value, str):
+                raise InputError(f"{name} must be the path of a CSV file, not {value!r}")
+        p = self.circa_percent
+        if isinstance(p, bool) or not isinstance(p, int) or p < 0:
+            raise InputError(f"circa_percent must be a whole number of per cent, 0 or more, not {p!r}")
+        for dimension, allowed in _MEASURE_SYSTEMS.items():
+            value = getattr(self, f"{dimension}_system")
+            if value is not None and value not in allowed:
+                raise InputError(f"{dimension}_system must be one of {', '.join(allowed)}, not {value!r}")
 
     def describe(self) -> str:
         """Return every setting as one line, for reports and reasons."""
@@ -77,6 +103,10 @@ class Settings:
             "default_era": self.default_era or "none",
             "open_inclusive": "true" if self.open_inclusive else "false",
             "periods": self.periods or "built-in",
+            "length_system": self.length_system or "none",
+            "volume_system": self.volume_system or "none",
+            "weight_system": self.weight_system or "none",
+            "standards": self.standards or "built-in",
         }
         return "; ".join(f"{f.name} = {shown.get(f.name, getattr(self, f.name))}" for f in fields(self))
 
@@ -103,9 +133,10 @@ def load_settings(path: str | Path) -> Settings:
     for name, value in values.items():
         if isinstance(value, dict | list):
             raise InputError(f"{p.name}: settings are flat 'name = value' lines; {name!r} is a table or list")
-    periods = values.get("periods")
-    if isinstance(periods, str) and not Path(periods).is_absolute():
-        values["periods"] = str(p.parent / periods)
+    for name in ("periods", "standards"):
+        given = values.get(name)
+        if isinstance(given, str) and not Path(given).is_absolute():
+            values[name] = str(p.parent / given)
     try:
         return settings_from(values)
     except InputError as e:

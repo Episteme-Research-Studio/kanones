@@ -8,6 +8,7 @@ test_that("defaults and validation name the setting", {
   expect_error(kn_settings(open_inclusive = NA), "open_inclusive")
   expect_error(kn_settings(periods = 3), "periods")
   expect_output(print(s), "circa_years = 25; parts = thirds")
+  expect_output(print(s), "circa_percent = 10; length_system = none")
 })
 
 test_that("kanones.toml is read as the Python package reads it", {

@@ -1,5 +1,7 @@
 """The rulebook: every rule, what it reads, the settings that change it, and examples.
 
+Rules T01-T16 read dates; rules M01-M12 read measures.
+
 This registry is the single source of ``RULES.md`` (``python tools/build_docs.py``) and of
 ``kanones explain``. Every example is a test: the reading of its text must give the
 label (or status) written beside it.
@@ -162,4 +164,103 @@ RULES: tuple[Rule, ...] = (
     ),
 )
 
-BY_ID = {r.id: r for r in RULES}
+MEASURE_RULES: tuple[Rule, ...] = (
+    Rule(
+        "M01",
+        "A quantity and a unit",
+        "A number and the name of a unit, in English, transliterated Greek or Latin, singular or "
+        "plural. A unit alone counts as one; the metal (of silver, of gold) is left aside.",
+        (),
+        (("3 Attic stades", "529.2–532.8 m"), ("Attic foot", "0.2940–0.2960 m")),
+    ),
+    Rule(
+        "M02",
+        "Fractions and number words",
+        "Fractions (1/2, 1 1/2, ½), and quantities in words: a, an, one to twelve, half a.",
+        (),
+        (("1½ Roman feet", "0.4410–0.4455 m"), ("half a mina, Attic", "210.0–216.5 g")),
+    ),
+    Rule(
+        "M03",
+        "A named standard",
+        "The standard written beside the unit, anywhere in the expression: Attic (Athenian, "
+        "Euboic), Doric, Samian, Olympic, Roman, Aeginetan, Corinthian, Chian (Rhodian).",
+        (),
+        (("3 stades, Doric", "585.0–590.4 m"), ("3 Rhodian tetradrachms", "45.60–46.80 g")),
+    ),
+    Rule(
+        "M04",
+        "A compound quantity",
+        "Several quantities of one standard and one kind of measure, added: 3 feet 4 dactyls; "
+        "2 talents 3,000 drachms.",
+        (),
+        (("3 Doric feet 4 dactyls", "1.056–1.066 m"), ("2 talents 3,000 drachms, Attic", "63.00–64.95 kg")),
+    ),
+    Rule(
+        "M05",
+        "A range",
+        'Two quantities joined by a dash or "to": from the low value of the first to the high '
+        "value of the second.",
+        (),
+        (("30–40 Attic stades", "5.292–7.104 km"),),
+    ),
+    Rule(
+        "M06",
+        "Circa",
+        '"c.", "ca.", "circa", "about" widen the range by circa_percent on each side.',
+        ("circa_percent",),
+        (("c. 30 Attic stades", "4.763–5.861 km"),),
+    ),
+    Rule(
+        "M07",
+        "Uncertain",
+        'A "?" marks the reading uncertain; the values do not change.',
+        (),
+        (("30 Attic stades?", "5.292–5.328 km"),),
+    ),
+    Rule(
+        "M08",
+        "Areas and volumes from the foot",
+        "Areas are squares of the standard's foot (a Roman iugerum is 28,800 square feet); Roman "
+        "volumes are fractions of the cubic foot (an amphora quadrantal is one cubic foot, a "
+        "sextarius 1/48). Attic volumes rest on the kotyle.",
+        (),
+        (("1 iugerum", "2489–2540 m²"), ("3 sextarii", "1.588–1.637 l")),
+    ),
+    Rule(
+        "M09",
+        "The standard's range",
+        "Every value is the quantity times the unit's exact factor times the low and the high "
+        "modern value of the standard's base unit, as given in the table of standards with its "
+        "source. A project may give its own values (standards).",
+        ("standards",),
+        (("20 Roman miles", "29.40–29.70 km"), ("12 librae", "3.924–3.948 kg")),
+    ),
+    Rule(
+        "M10",
+        "No standard named",
+        "A unit used by several standards (a foot, a stade, a stater) is ambiguous, with every "
+        "reading listed, unless only one standard has it (iugerum, medimnos) or the setting for "
+        "its kind of measure names one.",
+        ("length_system", "volume_system", "weight_system"),
+        (("3 stades", "ambiguous"), ("20 m.p.", "29.40–29.70 km")),
+    ),
+    Rule(
+        "M11",
+        "One word, two kinds of measure",
+        "A word that names a length and an area (plethron, actus) or a length and a weight "
+        "(uncia) is ambiguous, with every reading listed.",
+        (),
+        (("3 Attic plethra", "ambiguous"), ("an uncia", "ambiguous")),
+    ),
+    Rule(
+        "M12",
+        "Unreadable",
+        "Anything no rule reads, or that cannot be one measure: an unknown word, two standards, "
+        "units of no single standard, a range that runs backwards, a quantity without a unit.",
+        (),
+        (("3 bananas", "unreadable"), ("3 Roman stades", "unreadable"), ("3 feet 2 drachms", "unreadable")),
+    ),
+)
+
+BY_ID = {r.id: r for r in (*RULES, *MEASURE_RULES)}

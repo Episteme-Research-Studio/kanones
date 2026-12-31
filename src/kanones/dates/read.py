@@ -17,10 +17,10 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Literal
 
+from ..settings import DEFAULT, Era, Settings
 from .grammar import Atom, Bounds, Invalid, read_atom, year_bounds
 from .normalise import normalise
 from .periods import BUILT_IN, Periods, load_periods
-from ..settings import DEFAULT, Era, Settings
 from .years import add, edtf_range, label_range
 
 Status = Literal["read", "ambiguous", "unreadable", "empty"]

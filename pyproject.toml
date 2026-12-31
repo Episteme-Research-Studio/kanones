@@ -53,7 +53,7 @@ version = { attr = "kanones.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-kanones = ["py.typed"]
+kanones = ["py.typed", "measures/*.csv"]
 
 # ---------------------------------------------------------------- tests
 

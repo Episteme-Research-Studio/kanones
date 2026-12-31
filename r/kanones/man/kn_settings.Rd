@@ -11,7 +11,12 @@ kn_settings(
   default_era = NULL,
   split_year = "attic",
   open_inclusive = TRUE,
-  periods = NULL
+  periods = NULL,
+  circa_percent = 10,
+  length_system = NULL,
+  volume_system = NULL,
+  weight_system = NULL,
+  standards = NULL
 )
 }
 \arguments{
@@ -31,6 +36,14 @@ them ambiguous (T15).}
 
 \item{periods}{The path of a CSV of named periods (name, start, end, source) replacing
 the built-in table, or \code{NULL} (T14).}
+
+\item{circa_percent}{Per cent added on each side of a measure written with "c." (M06).}
+
+\item{length_system, volume_system, weight_system}{The standard for lengths (and areas),
+volumes and weights written without one, or \code{NULL} to leave them ambiguous (M10).}
+
+\item{standards}{The path of a CSV (system, dimension, low, high, source) replacing the
+built-in standards' values, or \code{NULL} (M09).}
 }
 \value{
 An object of class \code{kn_settings}.

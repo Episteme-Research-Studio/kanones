@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from itertools import pairwise
 
+import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
@@ -76,3 +77,33 @@ def test_weights_sum_to_one(a: int, b: int) -> None:
     assert abs(sum(w.values()) - 1.0) < 1e-5
     assert all(0.0 <= v <= 1.0 for v in w.values())
     assert hi >= lo
+
+
+@given(texts)
+def test_any_measure_text_gets_a_status_and_never_raises(text: str) -> None:
+    from kanones import read_measure
+
+    m = read_measure(text)
+    assert m.status in {"read", "ambiguous", "unreadable", "empty"}
+    if m.status == "read":
+        assert m.low is not None
+        assert m.high is not None
+        assert 0 < m.low <= m.high
+        assert m.reason.startswith(m.label)
+    else:
+        assert m.label == ""
+
+
+@given(
+    st.integers(min_value=1, max_value=10000),
+    st.sampled_from(["stades", "feet", "cubits", "plethra"]),
+    st.sampled_from(["Attic", "Doric", "Samian", "Olympic"]),
+)
+def test_measures_scale_with_the_quantity(n: int, unit: str, system: str) -> None:
+    from kanones import read_measure
+
+    one, many = read_measure(f"1 {system} {unit}"), read_measure(f"{n} {system} {unit}")
+    assert one.status == many.status
+    if one.status == "read":
+        assert many.low == pytest.approx(n * one.low)  # type: ignore[operator]
+        assert many.high == pytest.approx(n * one.high)  # type: ignore[operator]

@@ -188,9 +188,9 @@
 #'   end (historical years: -350 is 350 BC), label, edtf, approximate, uncertain, rules,
 #'   reason and readings.
 #' @examples
-#' kn_read(c("c. 350 BC", "2nd half of the 4th c. BC", "366/5", "4th c."))
+#' kn_dates(c("c. 350 BC", "2nd half of the 4th c. BC", "366/5", "4th c."))
 #' @export
-kn_read <- function(text, settings = kn_settings()) {
+kn_dates <- function(text, settings = kn_settings()) {
   if (!inherits(settings, "kn_settings")) stop("settings must come from kn_settings()", call. = FALSE)
   periods <- .periods_for(settings)
   text <- as.character(text)
@@ -200,36 +200,4 @@ kn_read <- function(text, settings = kn_settings()) {
   out <- do.call(rbind, rows)
   rownames(out) <- NULL
   out
-}
-
-#' Read the date column of a data frame
-#'
-#' Adds the columns of [kn_read()] after the data frame's own columns, named after the
-#' date column (`date_status`, `date_start`, ...), and optionally the aoristic weights for
-#' a set of time slices (`date_w_<label>`, `date_w_outside`).
-#'
-#' @param data A data frame.
-#' @param column The name of the column holding the dates.
-#' @param settings Settings from [kn_settings()].
-#' @param slices Time slices from [kn_slices()], or `NULL`.
-#' @return The data frame with the new columns.
-#' @examples
-#' df <- data.frame(id = c("A", "B"), date = c("c. 350 BC", "366/5 BC"))
-#' kn_read_column(df, "date")
-#' @export
-kn_read_column <- function(data, column, settings = kn_settings(), slices = NULL) {
-  if (!column %in% names(data))
-    stop("no column '", column, "'; the columns are: ", paste(names(data), collapse = ", "), call. = FALSE)
-  r <- kn_read(data[[column]], settings)
-  added <- paste0(column, "_", .columns)
-  if (!is.null(slices)) added <- c(added, paste0(column, "_w_", c(slices$label, "outside")))
-  clash <- intersect(added, names(data))
-  if (length(clash))
-    stop("the table already has a column '", clash[1], "'; rename it or read another column", call. = FALSE)
-  for (c in .columns) data[[paste0(column, "_", c)]] <- r[[c]]
-  if (!is.null(slices)) {
-    w <- kn_weights(r, slices)
-    for (c in names(w)) data[[paste0(column, "_w_", c)]] <- w[[c]]
-  }
-  data
 }

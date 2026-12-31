@@ -42,9 +42,7 @@ def test_frontmatter_follows_the_agent_skills_specification() -> None:
 
 def test_versions_agree_everywhere() -> None:
     assert f'version: "{__version__}"' in (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    assert f"Version: {__version__}\n" in (ROOT / "r" / "kanones" / "DESCRIPTION").read_text(
-        encoding="utf-8"
-    )
+    assert f"Version: {__version__}\n" in (ROOT / "r" / "kanones" / "DESCRIPTION").read_text(encoding="utf-8")
     assert f"version: {__version__}\n" in (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert f"## [{__version__}]" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 
@@ -62,7 +60,7 @@ def test_generated_files_are_current() -> None:
 
 def test_the_bundled_command_line_runs_on_its_own(tmp_path: Path) -> None:
     out = subprocess.run(
-        [sys.executable, "-I", str(SKILL / "scripts" / "kn.py"), "parse", "366/5"],
+        [sys.executable, "-I", str(SKILL / "scripts" / "kn.py"), "date", "366/5"],
         capture_output=True,
         text=True,
         check=True,

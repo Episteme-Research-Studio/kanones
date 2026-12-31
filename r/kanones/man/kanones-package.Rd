@@ -6,7 +6,7 @@
 \alias{kanones-package}
 \title{kanones: read dates as scholars write them into year ranges}
 \description{
-Start with \code{\link[=kn_read]{kn_read()}} for a vector of dates, or \code{\link[=kn_read_column]{kn_read_column()}} for a data frame.
+Start with \code{\link[=kn_dates]{kn_dates()}} for a vector of dates, or \code{\link[=kn_read_column]{kn_read_column()}} for a data frame.
 The conventions on which scholars differ are set once with \code{\link[=kn_settings]{kn_settings()}}; every
 reading names the numbered rules it used (T01 to T16, listed in \code{RULES.md} in the
 repository) and gives its reason.

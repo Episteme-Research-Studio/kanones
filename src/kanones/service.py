@@ -3,7 +3,8 @@
     kanones serve                 # http://127.0.0.1:8732
 
 In OpenRefine, on the date column: Edit column > Add column by fetching URLs, with the
-expression ``"http://127.0.0.1:8732/read?text=" + escape(value, "url")``. Then parse each
+expression ``"http://127.0.0.1:8732/date?text=" + escape(value, "url")`` (or ``/measure?text=``
+for a column of measures). Then parse each
 result with ``value.parseJson()["label"]``. The fields are the CSV columns: status,
 start, end, label, edtf, approximate, uncertain, rules, reason, readings.
 
@@ -20,6 +21,7 @@ from urllib.parse import parse_qs, urlparse
 
 from . import __version__
 from .dates.read import reader
+from .measures.read import measure_reader
 from .settings import DEFAULT, Settings
 
 PORT = 8732
@@ -41,7 +43,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self) -> None:
-        """Answer /read?text=... with a reading, and / with what the service is."""
+        """Answer /date?text=... and /measure?text=... with a reading, and / with what the service is."""
         url = urlparse(self.path)
         if url.path in ("", "/"):
             self._send(
@@ -50,18 +52,21 @@ class _Handler(BaseHTTPRequestHandler):
                     "service": "kanones",
                     "version": __version__,
                     "settings": self.settings.describe(),
-                    "read": "/read?text=...",
+                    "read": "/date?text=... or /measure?text=...",
                 },
             )
             return
-        if url.path != "/read":
-            self._send(HTTPStatus.NOT_FOUND, {"error": f"no such path {url.path!r}; use /read?text=..."})
+        if url.path not in ("/date", "/measure"):
+            self._send(HTTPStatus.NOT_FOUND, {"error": f"no such path {url.path!r}; use /date or /measure"})
             return
         texts = parse_qs(url.query, keep_blank_values=True).get("text")
         if texts is None:
             self._send(HTTPStatus.BAD_REQUEST, {"error": "give the date as ?text=..."})
             return
-        self._send(HTTPStatus.OK, reader(self.settings).read(texts[0]).as_flat())
+        if url.path == "/date":
+            self._send(HTTPStatus.OK, reader(self.settings).read(texts[0]).as_flat())
+        else:
+            self._send(HTTPStatus.OK, measure_reader(self.settings).read(texts[0]).as_flat())
 
 
 def make_server(port: int = PORT, settings: Settings = DEFAULT) -> ThreadingHTTPServer:

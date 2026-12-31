@@ -69,11 +69,11 @@ kn_read_slices <- function(path) {
 #' equally likely, and the share outside every slice; each row sums to 1. Weights are
 #' written with six decimals, as text; other dates get empty strings.
 #'
-#' @param dating A data frame from [kn_read()].
+#' @param dating A data frame from [kn_dates()].
 #' @param slices Time slices from [kn_slices()].
 #' @return A data frame with one column per slice and a column `outside`.
 #' @examples
-#' kn_weights(kn_read("2nd half of the 4th c. BC"), kn_slices("355-323", -355, -323))
+#' kn_weights(kn_dates("2nd half of the 4th c. BC"), kn_slices("355-323", -355, -323))
 #' @export
 kn_weights <- function(dating, slices) {
   labels <- c(slices$label, "outside")

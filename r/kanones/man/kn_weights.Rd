@@ -7,7 +7,7 @@
 kn_weights(dating, slices)
 }
 \arguments{
-\item{dating}{A data frame from \code{\link[=kn_read]{kn_read()}}.}
+\item{dating}{A data frame from \code{\link[=kn_dates]{kn_dates()}}.}
 
 \item{slices}{Time slices from \code{\link[=kn_slices]{kn_slices()}}.}
 }
@@ -20,5 +20,5 @@ equally likely, and the share outside every slice; each row sums to 1. Weights a
 written with six decimals, as text; other dates get empty strings.
 }
 \examples{
-kn_weights(kn_read("2nd half of the 4th c. BC"), kn_slices("355-323", -355, -323))
+kn_weights(kn_dates("2nd half of the 4th c. BC"), kn_slices("355-323", -355, -323))
 }

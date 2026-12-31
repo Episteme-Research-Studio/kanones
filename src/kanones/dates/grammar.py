@@ -16,8 +16,8 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from .periods import Periods
 from ..settings import Era, Settings
+from .periods import Periods
 from .years import add, from_astronomical
 
 Bounds = tuple[int, int]

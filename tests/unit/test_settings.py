@@ -20,6 +20,11 @@ def test_defaults_are_the_rulebook_defaults() -> None:
             split_year="attic",
             open_inclusive=True,
             periods=None,
+            circa_percent=10,
+            length_system=None,
+            volume_system=None,
+            weight_system=None,
+            standards=None,
         )
         == DEFAULT
     )
@@ -52,7 +57,8 @@ def test_bad_settings_name_the_setting(given: dict[str, object], message: str) -
 def test_describe_lists_every_setting() -> None:
     assert DEFAULT.describe() == (
         "circa_years = 25; parts = thirds; signed_numbers = historical; default_era = none; "
-        "split_year = attic; open_inclusive = true; periods = built-in"
+        "split_year = attic; open_inclusive = true; periods = built-in; circa_percent = 10; "
+        "length_system = none; volume_system = none; weight_system = none; standards = built-in"
     )
 
 

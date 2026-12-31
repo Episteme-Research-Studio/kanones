@@ -19,7 +19,7 @@ def run(capsys: pytest.CaptureFixture[str], *argv: str) -> tuple[int, str, str]:
 
 
 def test_parse_prints_the_reading_and_reason(capsys: pytest.CaptureFixture[str]) -> None:
-    code, out, _ = run(capsys, "parse", "c. 350 BC", "4th c.")
+    code, out, _ = run(capsys, "date", "c. 350 BC", "4th c.")
     assert code == 0
     assert "c. 350 BC  ->  375–325 BC  [T01 T03]" in out
     assert '375–325 BC: a year with "c.", 25 years each way' in out
@@ -27,7 +27,7 @@ def test_parse_prints_the_reading_and_reason(capsys: pytest.CaptureFixture[str])
 
 
 def test_parse_json(capsys: pytest.CaptureFixture[str]) -> None:
-    code, out, _ = run(capsys, "parse", "--json", "366/5 BC")
+    code, out, _ = run(capsys, "date", "--json", "366/5 BC")
     assert code == 0
     got = json.loads(out)
     assert got[0]["start"] == -366
@@ -37,18 +37,18 @@ def test_parse_json(capsys: pytest.CaptureFixture[str]) -> None:
 def test_parse_with_settings(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
     s = tmp_path / "kanones.toml"
     s.write_text('default_era = "BC"\n', encoding="utf-8")
-    _, out, _ = run(capsys, "parse", "--settings", str(s), "4th c.")
+    _, out, _ = run(capsys, "date", "--settings", str(s), "4th c.")
     assert "400–301 BC" in out
 
 
 def test_read_a_table(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
     src = tmp_path / "corpus.csv"
     src.write_text("id,date\nA,c. 350 BC\nB,4th c.\n", encoding="utf-8")
-    code, out, _ = run(capsys, "read", str(src), "--column", "date")
+    code, out, _ = run(capsys, "read", str(src), "--date", "date")
     assert code == 0
-    dst = tmp_path / "corpus.dated.csv"
+    dst = tmp_path / "corpus.kanones.csv"
     assert dst.exists()
-    assert "2 rows: 1 read, 1 ambiguous, 0 unreadable, 0 empty" in out
+    assert "date: 2 rows: 1 read, 1 ambiguous, 0 unreadable, 0 empty" in out
     with dst.open(encoding="utf-8") as fh:
         assert next(csv.DictReader(fh))["date_label"] == "375–325 BC"
 
@@ -59,7 +59,7 @@ def test_read_with_slices(capsys: pytest.CaptureFixture[str], tmp_path: Path) ->
     sl = tmp_path / "slices.csv"
     sl.write_text("label,start,end\nI,-355,-323\n", encoding="utf-8")
     out = tmp_path / "o.csv"
-    code, _, _ = run(capsys, "read", str(src), "--column", "date", "--slices", str(sl), "--out", str(out))
+    code, _, _ = run(capsys, "read", str(src), "--date", "date", "--slices", str(sl), "--out", str(out))
     assert code == 0
     with out.open(encoding="utf-8") as fh:
         assert next(csv.DictReader(fh))["date_w_I"] == "0.560000"
@@ -70,14 +70,14 @@ def test_input_errors_are_reported_without_a_traceback(
 ) -> None:
     src = tmp_path / "c.csv"
     src.write_text("when\n350 BC\n", encoding="utf-8")
-    code, _, err = run(capsys, "read", str(src), "--column", "date")
+    code, _, err = run(capsys, "read", str(src), "--date", "date")
     assert code == 1
     assert err.startswith("kanones: no column 'date'")
     assert "Traceback" not in err
 
 
 def test_missing_file(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
-    code, _, err = run(capsys, "read", str(tmp_path / "nope.csv"), "--column", "date")
+    code, _, err = run(capsys, "read", str(tmp_path / "nope.csv"), "--date", "date")
     assert code == 1
     assert "nope.csv" in err
 
@@ -85,8 +85,9 @@ def test_missing_file(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> Non
 def test_rules_and_explain(capsys: pytest.CaptureFixture[str]) -> None:
     code, out, _ = run(capsys, "rules")
     assert code == 0
-    assert out.count("\n") == 16
-    assert out.startswith("T01  A year")
+    assert out.count("\n") == 30
+    assert out.startswith("Dates\nT01  A year")
+    assert "Measures\nM01  A quantity and a unit" in out
     code, out, _ = run(capsys, "explain", "t07")
     assert code == 0
     assert "T07  Early, middle or late" in out
@@ -111,3 +112,28 @@ def test_no_command_shows_help(capsys: pytest.CaptureFixture[str]) -> None:
     code, out, _ = run(capsys)
     assert code == 2
     assert "usage: kanones" in out
+
+
+def test_measure(capsys: pytest.CaptureFixture[str]) -> None:
+    code, out, _ = run(capsys, "measure", "3 Attic stades", "3 stades")
+    assert code == 0
+    assert "3 Attic stades  ->  529.2–532.8 m  [M01 M03 M09]" in out
+    assert "3 stades  ->  ambiguous  [M10]" in out
+    code, out, _ = run(capsys, "measure", "--json", "a mina, Aeginetan")
+    assert json.loads(out)[0]["low"] == 610.0
+
+
+def test_read_a_measure_column(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
+    src = tmp_path / "w.csv"
+    src.write_text("weight\n2 Attic talents\n", encoding="utf-8")
+    code, out, _ = run(capsys, "read", str(src), "--measure", "weight")
+    assert code == 0
+    assert "weight: 1 rows: 1 read" in out
+    with (tmp_path / "w.kanones.csv").open(encoding="utf-8") as fh:
+        assert next(csv.DictReader(fh))["weight_label"] == "50.40–51.96 kg"
+
+
+def test_explain_a_measure_rule(capsys: pytest.CaptureFixture[str]) -> None:
+    code, out, _ = run(capsys, "explain", "m10")
+    assert code == 0
+    assert "M10  No standard named" in out

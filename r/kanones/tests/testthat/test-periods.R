@@ -2,10 +2,10 @@ test_that("a user's period table replaces the built-in one", {
   p <- tempfile(fileext = ".csv")
   writeLines(c("name,start,end,source", "Hekatomnid,-392,-334,Hornblower 1982"), p)
   s <- kn_settings(periods = p)
-  d <- kn_read("Hekatomnid", s)
+  d <- kn_dates("Hekatomnid", s)
   expect_equal(c(d$start, d$end), c(-392, -334))
   expect_match(d$reason, "Hornblower 1982")
-  expect_equal(kn_read("Classical", s)$status, "unreadable")
+  expect_equal(kn_dates("Classical", s)$status, "unreadable")
 })
 
 test_that("bad period tables name the row and column", {

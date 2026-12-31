@@ -1,0 +1,152 @@
+text,status,low,high,unit,system,dimension,rules
+3 Attic stades,read,529.2,532.8,m,attic,length,M01 M03 M09
+1 Attic foot,read,0.294,0.296,m,attic,length,M01 M03 M09
+5 Attic feet,read,1.47,1.48,m,attic,length,M01 M03 M09
+12 Attic dactyls,read,0.2205,0.222,m,attic,length,M01 M03 M09
+4 Attic cubits,read,1.764,1.776,m,attic,length,M01 M03 M09
+2 Attic fathoms,read,3.528,3.552,m,attic,length,M01 M03 M09
+100 Attic stadia,read,17640,17760,m,attic,length,M01 M03 M09
+2 Attic parasangs,read,10584,10656,m,attic,length,M01 M03 M09
+3 Doric stades,read,585,590.4,m,doric,length,M01 M03 M09
+1 Doric foot,read,0.325,0.328,m,doric,length,M01 M03 M09
+5 Doric feet,read,1.625,1.64,m,doric,length,M01 M03 M09
+12 Doric dactyls,read,0.24375,0.246,m,doric,length,M01 M03 M09
+4 Doric cubits,read,1.95,1.968,m,doric,length,M01 M03 M09
+2 Doric fathoms,read,3.9,3.936,m,doric,length,M01 M03 M09
+100 Doric stadia,read,19500,19680,m,doric,length,M01 M03 M09
+2 Doric parasangs,read,11700,11808,m,doric,length,M01 M03 M09
+3 Samian stades,read,626.4,630,m,samian,length,M01 M03 M09
+1 Samian foot,read,0.348,0.35,m,samian,length,M01 M03 M09
+5 Samian feet,read,1.74,1.75,m,samian,length,M01 M03 M09
+12 Samian dactyls,read,0.261,0.2625,m,samian,length,M01 M03 M09
+4 Samian cubits,read,2.088,2.1,m,samian,length,M01 M03 M09
+2 Samian fathoms,read,4.176,4.2,m,samian,length,M01 M03 M09
+100 Samian stadia,read,20880,21000,m,samian,length,M01 M03 M09
+2 Samian parasangs,read,12528,12600,m,samian,length,M01 M03 M09
+3 Olympic stades,read,576.72,576.9,m,olympic,length,M01 M03 M09
+1 Olympic foot,read,0.3204,0.3205,m,olympic,length,M01 M03 M09
+5 Olympic feet,read,1.602,1.6025,m,olympic,length,M01 M03 M09
+12 Olympic dactyls,read,0.2403,0.240375,m,olympic,length,M01 M03 M09
+4 Olympic cubits,read,1.9224,1.923,m,olympic,length,M01 M03 M09
+2 Olympic fathoms,read,3.8448,3.846,m,olympic,length,M01 M03 M09
+100 Olympic stadia,read,19224,19230,m,olympic,length,M01 M03 M09
+2 Olympic parasangs,read,11534.4,11538,m,olympic,length,M01 M03 M09
+3 Roman feet,read,0.882,0.891,m,roman,length,M01 M03 M09
+20 Roman miles,read,29400,29700,m,roman,length,M01 M03 M09
+12 Roman digits,read,0.2205,0.22275,m,roman,length,M01 M03 M09
+4 Roman paces,read,5.88,5.94,m,roman,length,M01 M03 M09
+2 Roman leagues,read,4410,4455,m,roman,length,M01 M03 M09
+10 Roman cubits,read,4.41,4.455,m,roman,length,M01 M03 M09
+3 pedes,read,0.882,0.891,m,roman,length,M01 M09 M10
+20 m.p.,read,29400,29700,m,roman,length,M01 M09 M10
+5 passus,read,7.35,7.425,m,roman,length,M01 M09 M10
+2 leugae,read,4410,4455,m,roman,length,M01 M09 M10
+6 perticae,read,17.64,17.82,m,roman,length,M01 M09 M10
+8 digiti,read,0.147,0.1485,m,roman,length,M01 M09 M10
+1 palmipes,read,0.3675,0.37125,m,roman,length,M01 M09 M10
+1 iugerum,read,2489.36,2540.42,m2,roman,area,M01 M08 M09 M10
+3 iugera,read,7468.07,7621.26,m2,roman,area,M01 M08 M09 M10
+2 heredia,read,9957.43,10161.7,m2,roman,area,M01 M08 M09 M10
+1 centuria,read,497871,508084,m2,roman,area,M01 M08 M09 M10
+5 actus quadratus,read,6223.39,6351.05,m2,roman,area,M01 M08 M09 M10
+3 sextarii,read,1.58826,1.63738,l,roman,volume,M01 M08 M09 M10
+1 congius,read,3.17652,3.27476,l,roman,volume,M01 M08 M09 M10
+2 modii,read,16.9415,17.4654,l,roman,volume,M01 M08 M09 M10
+1 amphora,read,25.4122,26.1981,l,roman,volume,M01 M08 M09 M10
+4 heminae,read,1.05884,1.09159,l,roman,volume,M01 M08 M09 M10
+1 culleus,read,508.244,523.961,l,roman,volume,M01 M08 M09 M10
+1 kotyle,read,0.26,0.28,l,attic,volume,M01 M09 M10
+3 choes,read,9.36,10.08,l,attic,volume,M01 M09 M10
+2 metretai,read,74.88,80.64,l,attic,volume,M01 M09 M10
+10 medimnoi,read,499.2,537.6,l,attic,volume,M01 M09 M10
+6 choinikes,read,6.24,6.72,l,attic,volume,M01 M09 M10
+1 hekteus,read,8.32,8.96,l,attic,volume,M01 M09 M10
+2 Attic choes,read,6.24,6.72,l,attic,volume,M01 M03 M09
+1 Attic kotyle,read,0.26,0.28,l,attic,volume,M01 M03 M09
+4 Attic xestai,read,2.08,2.24,l,attic,volume,M01 M03 M09
+1 Attic medimnos,read,49.92,53.76,l,attic,volume,M01 M03 M09
+3 Attic palms,read,0.2205,0.222,m,attic,length,M01 M03 M09
+2 Attic spans,read,0.441,0.444,m,attic,length,M01 M03 M09
+1 Attic akaina,read,2.94,2.96,m,attic,length,M01 M03 M09
+8 Attic kondyloi,read,0.294,0.296,m,attic,length,M01 M03 M09
+Attic 6 stades,read,1058.4,1065.6,m,attic,length,M01 M03 M09
+3 Doric palms,read,0.24375,0.246,m,doric,length,M01 M03 M09
+2 Doric spans,read,0.4875,0.492,m,doric,length,M01 M03 M09
+1 Doric akaina,read,3.25,3.28,m,doric,length,M01 M03 M09
+8 Doric kondyloi,read,0.325,0.328,m,doric,length,M01 M03 M09
+Doric 6 stades,read,1170,1180.8,m,doric,length,M01 M03 M09
+3 Samian palms,read,0.261,0.2625,m,samian,length,M01 M03 M09
+2 Samian spans,read,0.522,0.525,m,samian,length,M01 M03 M09
+1 Samian akaina,read,3.48,3.5,m,samian,length,M01 M03 M09
+8 Samian kondyloi,read,0.348,0.35,m,samian,length,M01 M03 M09
+Samian 6 stades,read,1252.8,1260,m,samian,length,M01 M03 M09
+3 Olympic palms,read,0.2403,0.240375,m,olympic,length,M01 M03 M09
+2 Olympic spans,read,0.4806,0.48075,m,olympic,length,M01 M03 M09
+1 Olympic akaina,read,3.204,3.205,m,olympic,length,M01 M03 M09
+8 Olympic kondyloi,read,0.3204,0.3205,m,olympic,length,M01 M03 M09
+Olympic 6 stades,read,1153.44,1153.8,m,olympic,length,M01 M03 M09
+1 Attic drachm,read,4.2,4.33,g,attic,weight,M01 M03 M09
+5 Attic drachmas,read,21,21.65,g,attic,weight,M01 M03 M09
+6 Attic obols,read,4.2,4.33,g,attic,weight,M01 M03 M09
+1 Attic hemidrachm,read,2.1,2.165,g,attic,weight,M01 M03 M09
+2 Attic minas,read,840,866,g,attic,weight,M01 M03 M09
+1 Attic talent,read,25200,25980,g,attic,weight,M01 M03 M09
+3 Attic tetradrachms,read,50.4,51.96,g,attic,weight,M01 M03 M09
+1 Aeginetan drachm,read,6.1,6.2,g,aeginetan,weight,M01 M03 M09
+5 Aeginetan drachmas,read,30.5,31,g,aeginetan,weight,M01 M03 M09
+6 Aeginetan obols,read,6.1,6.2,g,aeginetan,weight,M01 M03 M09
+1 Aeginetan hemidrachm,read,3.05,3.1,g,aeginetan,weight,M01 M03 M09
+2 Aeginetan minas,read,1220,1240,g,aeginetan,weight,M01 M03 M09
+1 Aeginetan talent,read,36600,37200,g,aeginetan,weight,M01 M03 M09
+3 Aeginetan tetradrachms,read,73.2,74.4,g,aeginetan,weight,M01 M03 M09
+1 Corinthian drachm,read,2.87,2.91,g,corinthian,weight,M01 M03 M09
+5 Corinthian drachmas,read,14.35,14.55,g,corinthian,weight,M01 M03 M09
+6 Corinthian obols,read,2.87,2.91,g,corinthian,weight,M01 M03 M09
+1 Corinthian hemidrachm,read,1.435,1.455,g,corinthian,weight,M01 M03 M09
+1 Chian drachm,read,3.8,3.9,g,chian,weight,M01 M03 M09
+5 Chian drachmas,read,19,19.5,g,chian,weight,M01 M03 M09
+6 Chian obols,read,3.8,3.9,g,chian,weight,M01 M03 M09
+1 Chian hemidrachm,read,1.9,1.95,g,chian,weight,M01 M03 M09
+2 Chian minas,read,760,780,g,chian,weight,M01 M03 M09
+1 Chian talent,read,22800,23400,g,chian,weight,M01 M03 M09
+3 Chian tetradrachms,read,45.6,46.8,g,chian,weight,M01 M03 M09
+1 Aeginetan stater,read,12.2,12.4,g,aeginetan,weight,M01 M03 M09
+1 Corinthian stater,read,8.61,8.73,g,corinthian,weight,M01 M03 M09
+12 librae,read,3924,3948,g,roman,weight,M01 M09 M10
+1 libra,read,327,329,g,roman,weight,M01 M09 M10
+3 semisses,read,490.5,493.5,g,roman,weight,M01 M09 M10
+6 sextantes,read,327,329,g,roman,weight,M01 M09 M10
+2 Roman librae,read,654,658,g,roman,weight,M01 M03 M09
+1 Roman pound,read,327,329,g,roman,weight,M01 M03 M09
+4 Roman triens,read,436,438.667,g,roman,weight,M01 M03 M09
+2 Roman quadrantes,read,163.5,164.5,g,roman,weight,M01 M03 M09
+2 Roman sextarii,read,1.05884,1.09159,l,roman,volume,M01 M03 M08 M09
+3 Roman congii,read,9.52957,9.82428,l,roman,volume,M01 M03 M08 M09
+3 Doric feet 4 dactyls,read,1.05625,1.066,m,doric,length,M01 M03 M04 M09
+"2 talents 3,000 drachms, Attic",read,63000,64950,g,attic,weight,M01 M03 M04 M09
+30–40 Attic stades,read,5292,7104,m,attic,length,M01 M03 M05 M09
+5–7 Roman miles,read,7350,10395,m,roman,length,M01 M03 M05 M09
+3 to 4 Aeginetan minas,read,1830,2480,g,aeginetan,weight,M01 M03 M05 M09
+2–3 iugera,read,4978.71,7621.26,m2,roman,area,M01 M05 M08 M09 M10
+10 to 12 Roman miles,read,14700,17820,m,roman,length,M01 M03 M05 M09
+3 stades,ambiguous,,,,,,M10
+3 feet,ambiguous,,,,,,M10
+a stater,ambiguous,,,,,,M10
+2 talents,ambiguous,,,,,,M10
+5 drachms,ambiguous,,,,,,M10
+3 plethra,ambiguous,,,,,,M11
+an uncia,ambiguous,,,,,,M11
+3 Attic plethra,ambiguous,,,,,,M11
+2 actus,ambiguous,,,,,,M11
+3 bananas,unreadable,,,,,,M12
+3 Ionic feet,unreadable,,,,,,M12
+3 Roman stades,unreadable,,,,,,M12
+3 Attic Roman feet,unreadable,,,,,,M12
+40–30 Attic stades,unreadable,,,,,,M12
+3 feet 2 drachms,unreadable,,,,,,M12
+3,unreadable,,,,,,M12
+Attic,unreadable,,,,,,M12
+3 feet 4,unreadable,,,,,,M12
+3 feet feet,unreadable,,,,,,M12
+0 feet,unreadable,,,,,,M12
+3 Roman medimnoi,unreadable,,,,,,M12

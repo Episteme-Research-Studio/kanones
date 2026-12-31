@@ -1,7 +1,7 @@
 test_that("weights as in the Python package", {
   study <- kn_slices(c("480-455", "454-413", "412-388", "387-356", "355-323"),
                      c(-480, -454, -412, -387, -355), c(-455, -413, -388, -356, -323))
-  w <- kn_weights(kn_read(c("2nd half of the 4th c. BC", "390\u2013380 BC", "after 366 BC")), study)
+  w <- kn_weights(kn_dates(c("2nd half of the 4th c. BC", "390\u2013380 BC", "after 366 BC")), study)
   expect_equal(unname(unlist(w[1, ])), c("0.000000", "0.000000", "0.000000", "0.000000", "0.560000", "0.440000"))
   expect_equal(w[2, "412-388"], sprintf("%.6f", 3 / 11))
   expect_equal(w[3, "outside"], "")

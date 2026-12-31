@@ -1,0 +1,80 @@
+dimension,systems,unit,names,factor,of
+length,attic doric samian olympic,daktylos,daktylos|daktyloi|dactyl|dactyls|finger|fingers,1/16,foot
+length,attic doric samian olympic,kondylos,kondylos|kondyloi,1/8,foot
+length,attic doric samian olympic,palaiste,palaiste|palaistai|palm|palms,1/4,foot
+length,attic doric samian olympic,dichas,dichas|hemipodion,1/2,foot
+length,attic doric samian olympic,spithame,spithame|spithamai|span|spans,3/4,foot
+length,attic doric samian olympic,pous,pous|podes|foot|feet|ft,1,foot
+length,attic doric samian olympic,pygme,pygme|pygmai,9/8,foot
+length,attic doric samian olympic,pygon,pygon|pygones,5/4,foot
+length,attic doric samian olympic,pechys,pechys|pecheis|cubit|cubits,3/2,foot
+length,attic doric samian olympic,orgyia,orgyia|orgyiai|fathom|fathoms,6,foot
+length,attic doric samian olympic,akaina,akaina|akainai,10,foot
+length,attic doric samian olympic,plethron,plethron|plethra,100,foot
+length,attic doric samian olympic,stadion,stadion|stadia|stade|stades,600,foot
+length,attic doric samian olympic,parasang,parasang|parasangs|parasanges,18000,foot
+length,roman,digitus,digitus|digiti|digit|digits|finger|fingers,1/16,foot
+length,roman,uncia,uncia|unciae|pollex|pollices|inch|inches,1/12,foot
+length,roman,palmus,palmus|palmi|palm|palms,1/4,foot
+length,roman,palmus maior,palmus maior|palmi maiores,3/4,foot
+length,roman,pes,pes|pedes|foot|feet|ft,1,foot
+length,roman,palmipes,palmipes|palmipedes,5/4,foot
+length,roman,cubitus,cubitus|cubiti|cubit|cubits,3/2,foot
+length,roman,gradus,gradus|step|steps,5/2,foot
+length,roman,passus,passus|pace|paces,5,foot
+length,roman,pertica,pertica|perticae|decempeda|decempedae|perch|perches,10,foot
+length,roman,actus,actus,120,foot
+length,roman,stadium,stadium|stadia,625,foot
+length,roman,mille passus,mille passus|mille passuum|mile|miles|mp,5000,foot
+length,roman,leuga,leuga|leugae|leuca|league|leagues,7500,foot
+area,attic doric samian olympic,square foot,square foot|square feet,1,foot^2
+area,attic doric samian olympic,plethron,plethron|plethra,10000,foot^2
+area,roman,pes quadratus,pes quadratus|pedes quadrati|square foot|square feet,1,foot^2
+area,roman,scripulum,scripulum|scripula|scrupulum|scrupula,100,foot^2
+area,roman,actus quadratus,actus quadratus|actus,14400,foot^2
+area,roman,iugerum,iugerum|iugera|jugerum|jugera,28800,foot^2
+area,roman,heredium,heredium|heredia,57600,foot^2
+area,roman,centuria,centuria|centuriae,5760000,foot^2
+volume,attic,kyathos,kyathos|kyathoi,1/6,kotyle
+volume,attic,kotyle,kotyle|kotylai|cotyle|cotylae,1,kotyle
+volume,attic,xestes,xestes|xestai,2,kotyle
+volume,attic,choinix,choinix|choinikes,4,kotyle
+volume,attic,chous,chous|choes,12,kotyle
+volume,attic,hemiekteon,hemiekteon|hemiekta,16,kotyle
+volume,attic,hekteus,hekteus|hekteis,32,kotyle
+volume,attic,metretes,metretes|metretai,144,kotyle
+volume,attic,medimnos,medimnos|medimnoi,192,kotyle
+volume,roman,cyathus,cyathus|cyathi,1/576,foot^3
+volume,roman,acetabulum,acetabulum|acetabula,1/384,foot^3
+volume,roman,quartarius,quartarius|quartarii,1/192,foot^3
+volume,roman,hemina,hemina|heminae,1/96,foot^3
+volume,roman,sextarius,sextarius|sextarii,1/48,foot^3
+volume,roman,congius,congius|congii,1/8,foot^3
+volume,roman,semodius,semodius|semodii,1/6,foot^3
+volume,roman,modius,modius|modii,1/3,foot^3
+volume,roman,urna,urna|urnae,1/2,foot^3
+volume,roman,amphora,amphora|amphorae|quadrantal|quadrantalia,1,foot^3
+volume,roman,culleus,culleus|cullei,20,foot^3
+weight,attic aeginetan chian corinthian,hemiobol,hemiobol|hemiobols|hemiobolion,1/12,drachm
+weight,attic aeginetan chian corinthian,obol,obol|obols|obolos|oboloi,1/6,drachm
+weight,attic aeginetan chian corinthian,diobol,diobol|diobols|diobolon,1/3,drachm
+weight,attic aeginetan chian corinthian,hemidrachm,hemidrachm|hemidrachms|triobol|triobols,1/2,drachm
+weight,attic aeginetan chian corinthian,drachm,drachm|drachms|drachma|drachmas|drachmai|drachmae,1,drachm
+weight,attic aeginetan chian,didrachm,didrachm|didrachms,2,drachm
+weight,attic aeginetan chian,tetradrachm,tetradrachm|tetradrachms,4,drachm
+weight,attic,decadrachm,decadrachm|decadrachms,10,drachm
+weight,aeginetan,stater,stater|staters,2,drachm
+weight,corinthian,stater,stater|staters,3,drachm
+weight,attic aeginetan chian,mina,mina|minas|minai|minae|mna|mnai,100,drachm
+weight,attic aeginetan chian,talent,talent|talents|talanton|talanta,6000,drachm
+weight,roman,scripulum,scripulum|scripula|scrupulum|scrupula,1/288,libra
+weight,roman,sextula,sextula|sextulae,1/72,libra
+weight,roman,semuncia,semuncia|semunciae,1/24,libra
+weight,roman,uncia,uncia|unciae,1/12,libra
+weight,roman,sextans,sextans|sextantes,1/6,libra
+weight,roman,quadrans,quadrans|quadrantes,1/4,libra
+weight,roman,triens,triens|trientes,1/3,libra
+weight,roman,semis,semis|semisses,1/2,libra
+weight,roman,bes,bes|besses,2/3,libra
+weight,roman,dodrans,dodrans|dodrantes,3/4,libra
+weight,roman,libra,libra|librae|pondo|pound|pounds,1,libra

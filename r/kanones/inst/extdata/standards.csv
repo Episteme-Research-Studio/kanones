@@ -1,0 +1,12 @@
+system,dimension,base,low,high,unit,name,source,status
+attic,length,foot,0.294,0.296,m,Attic,"The class of Greek feet of 294-296 mm (Metrology 2, 2022, 23); Dörpfeld's Attic foot of 0.2957 m (AM 7, 1882), as cited by Dinsmoor, AJA 12 (1908)",not yet verified
+doric,length,foot,0.325,0.328,m,Doric,"The class of 325-328 mm (Metrology 2, 2022, 23); 0.326-0.328 m on the fifth-century Acropolis (Pakkanen, Talanta 38-39)",not yet verified
+samian,length,foot,0.348,0.35,m,Samian,"The class of 348-350 mm (Metrology 2, 2022, 23); Dinsmoor's Samian foot of c. 0.350 m (Nabers and Wiltshire, GRBS 21, 1980)",not yet verified
+olympic,length,foot,0.3204,0.3205,m,Olympic,"One six-hundredth of the stadium track at Olympia, 192.27 m",not yet verified
+roman,length,foot,0.294,0.297,m,Roman,"The pes of c. 0.296 m in the standard tables of Roman measures; Pliny's Roman foot of 24/25 Attic foot",not yet verified
+attic,volume,kotyle,0.26,0.28,l,Attic,"The Attic chous of c. 3.27 l, twelve kotylai (after Lang and Crosby, Agora X, 1964); kotylai of other cities ran from 0.21 to 0.33 l",not yet verified
+attic,weight,drachm,4.2,4.33,g,Attic,"Drachm of c. 4.3 g; tetradrachm of 17.26 g, 17.2 g by 300 BC, 16.8 g in the Hellenistic period",not yet verified
+aeginetan,weight,drachm,6.1,6.2,g,Aeginetan,"Stater of 12.2-12.4 g, drachm of 6.1-6.2 g",not yet verified
+corinthian,weight,drachm,2.87,2.91,g,Corinthian,"Stater of 8.6-8.73 g in three drachms of 2.89-2.91 g (Hill 1899, 41)",not yet verified
+chian,weight,drachm,3.8,3.9,g,Chian (Rhodian),"Tetradrachm of c. 15.2-15.6 g on the Chian or Rhodian standard",not yet verified
+roman,weight,libra,327,329,g,Roman,"Libra of c. 327 g; uncia of 27.3-27.4 g",not yet verified

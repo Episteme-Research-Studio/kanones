@@ -17,10 +17,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-from kanones import COLUMNS, read_all, settings_from
+from kanones import COLUMNS, read_all, read_measures, settings_from
+from kanones.measures.read import COLUMNS as MEASURE_COLUMNS
 
 HERE = Path(__file__).parent
 GOLD = HERE.parent / "data" / "gold.csv"
+GOLD_MEASURES = HERE.parent / "data" / "gold_measures.csv"
 
 SETTINGS: dict[str, dict[str, object]] = {
     "default": {},
@@ -119,6 +121,187 @@ def generate(n: int, seed: int = 2027) -> list[str]:
     return out
 
 
+MEASURE_SETTINGS: dict[str, dict[str, object]] = {
+    "default": {},
+    "Attic, Attic, Aeginetan, c. 5%": {
+        "length_system": "attic",
+        "volume_system": "attic",
+        "weight_system": "aeginetan",
+        "circa_percent": 5,
+    },
+    "Roman everywhere": {"length_system": "roman", "volume_system": "roman", "weight_system": "roman"},
+}
+
+
+def generate_measures(n: int, seed: int = 2027) -> list[str]:
+    rnd = random.Random(seed)
+    units = [
+        "stades",
+        "stadia",
+        "stadion",
+        "feet",
+        "foot",
+        "pous",
+        "dactyls",
+        "palms",
+        "cubits",
+        "fathoms",
+        "plethra",
+        "parasangs",
+        "pedes",
+        "pes",
+        "digiti",
+        "passus",
+        "m.p.",
+        "miles",
+        "leugae",
+        "actus",
+        "iugera",
+        "iugerum",
+        "heredia",
+        "sextarii",
+        "congius",
+        "modii",
+        "amphora",
+        "kotylai",
+        "choes",
+        "medimnoi",
+        "metretes",
+        "drachms",
+        "drachmas",
+        "obols",
+        "minas",
+        "talents",
+        "stater",
+        "tetradrachms",
+        "librae",
+        "uncia",
+        "unciae",
+        "semis",
+        "scripulum",
+        "square feet",
+        "bananas",
+        "pes quadratus",
+    ]
+    systems = [
+        "Attic",
+        "Doric",
+        "Samian",
+        "Olympic",
+        "Roman",
+        "Aeginetan",
+        "Corinthian",
+        "Chian",
+        "Rhodian",
+        "Ionic",
+        "",
+        "",
+        "",
+        "",
+    ]
+
+    def qty() -> str:
+        return rnd.choice(
+            [
+                str(rnd.randint(0, 40)),
+                f"{rnd.randint(1, 9)}.{rnd.randint(0, 9)}",
+                "1/2",
+                "1 1/2",
+                "½",
+                "2½",
+                "a",
+                "an",
+                "half a",
+                "three",
+                "twelve",
+                "3,000",
+                "0/0",
+                "",
+            ]
+        )
+
+    def term() -> str:
+        sysw = rnd.choice(systems)
+        return " ".join(x for x in (qty(), sysw, rnd.choice(units)) if x)
+
+    with (HERE.parents[1] / "src" / "kanones" / "measures" / "units.csv").open(encoding="utf-8") as fh:
+        table = list(csv.DictReader(fh))
+    names = {
+        "attic": "Attic",
+        "doric": "Doric",
+        "samian": "Samian",
+        "olympic": "Olympic",
+        "roman": "Roman",
+        "aeginetan": "Aeginetan",
+        "corinthian": "Corinthian",
+        "chian": "Chian",
+    }
+
+    def coherent() -> str:
+        row = rnd.choice(table)
+        system = rnd.choice(row["systems"].split(" "))
+        word = rnd.choice(row["names"].split("|"))
+        q = rnd.choice(
+            [str(rnd.randint(1, 40)), "1/2", "1 1/2", "a", "three", "2½", f"{rnd.randint(1, 9)}.5"]
+        )
+        named = names[system] if rnd.random() < 0.6 else ""
+        first = " ".join(x for x in (q, named, word) if x)
+        k = rnd.random()
+        if k < 0.2:
+            return f"{rnd.randint(1, 3)}–{rnd.randint(4, 40)} {named} {word}".replace("  ", " ")
+        if k < 0.35:
+            other = rnd.choice(
+                [r for r in table if r["dimension"] == row["dimension"] and system in r["systems"]]
+            )
+            return f"{first} {rnd.randint(1, 12)} {rnd.choice(other['names'].split('|'))}"
+        return first
+
+    out: list[str] = []
+    for _ in range(n):
+        k = rnd.random()
+        if k < 0.6:
+            s = coherent()
+        elif k < 0.75:
+            s = term()
+        elif k < 0.85:
+            s = f"{term()} {rnd.choice(['', 'and '])}{term()}"
+        elif k < 0.95:
+            s = f"{rnd.randint(1, 30)}{rnd.choice(['–', '-', ' to '])}{term()}"
+        else:
+            s = f"{term()} - {term()}"
+        if rnd.random() < 0.15:
+            s = f"{rnd.choice(['c.', 'ca.', 'about', 'circa'])} {s}"
+        if rnd.random() < 0.1:
+            s += rnd.choice(["?", ", " + rnd.choice(systems) + " standard", " of silver"])
+        if rnd.random() < 0.1:
+            s = s.upper()
+        out.append(s)
+    return out
+
+
+def python_measure_rows(texts: list[str], settings: dict[str, object]) -> list[list[str]]:
+    return [[m.text, *m.as_row("x").values()] for m in read_measures(texts, settings_from(settings))]
+
+
+def r_measure_rows(texts: list[str], settings: dict[str, object], tmp: Path) -> list[list[str]]:
+    src, dst = tmp / "m_in.txt", tmp / "m_out.csv"
+    src.write_text("\n".join(texts) + "\n", encoding="utf-8")
+    code = (
+        "suppressMessages(library(kanones)); "
+        f'x <- readLines("{src.as_posix()}", encoding = "UTF-8"); r <- kn_measures(x, {r_call(settings)}); '
+        "g6 <- function(v) ifelse(is.na(v), '', sprintf('%.6g', v)); "
+        "r$low <- g6(r$low); r$high <- g6(r$high); "
+        "r$approximate <- ifelse(r$approximate, 'true', 'false'); "
+        "r$uncertain <- ifelse(r$uncertain, 'true', 'false'); "
+        f'write.csv(r, "{dst.as_posix()}", row.names = FALSE, fileEncoding = "UTF-8")'
+    )
+    subprocess.run(["Rscript", "-e", code], check=True, env={**os.environ, "LANG": "en_US.UTF-8"})
+    with dst.open(encoding="utf-8", newline="") as fh:
+        rows = list(csv.reader(fh))
+    assert rows[0] == ["text", *MEASURE_COLUMNS], rows[0]
+    return rows[1:]
+
+
 def python_rows(texts: list[str], settings: dict[str, object]) -> list[list[str]]:
     return [[d.text, *d.as_row("x").values()] for d in read_all(texts, settings_from(settings))]
 
@@ -128,7 +311,7 @@ def r_rows(texts: list[str], settings: dict[str, object], tmp: Path) -> list[lis
     src.write_text("\n".join(texts) + "\n", encoding="utf-8")
     code = (
         "suppressMessages(library(kanones)); "
-        f'x <- readLines("{src.as_posix()}", encoding = "UTF-8"); r <- kn_read(x, {r_call(settings)}); '
+        f'x <- readLines("{src.as_posix()}", encoding = "UTF-8"); r <- kn_dates(x, {r_call(settings)}); '
         "num <- function(v) ifelse(is.na(v), '', vapply(v, function(y) if (is.na(y)) '' else "
         "formatC(y, format = 'd', big.mark = ''), character(1))); "
         "r$start <- num(r$start); r$end <- num(r$end); "
@@ -136,7 +319,7 @@ def r_rows(texts: list[str], settings: dict[str, object], tmp: Path) -> list[lis
         "r$uncertain <- ifelse(r$uncertain, 'true', 'false'); "
         f'write.csv(r, "{dst.as_posix()}", row.names = FALSE, fileEncoding = "UTF-8")'
     )
-    subprocess.run(["Rscript", "-e", code], check=True, env={**os.environ, "LANG": "C.UTF-8"})
+    subprocess.run(["Rscript", "-e", code], check=True, env={**os.environ, "LANG": "en_US.UTF-8"})
     with dst.open(encoding="utf-8", newline="") as fh:
         rows = list(csv.reader(fh))
     assert rows[0] == ["text", *COLUMNS], rows[0]
@@ -157,6 +340,22 @@ def main(n: int) -> int:
         }
         print(
             f"{label}: {len(py)} dates, {len(diff)} differences  {statuses}" + ("" if good else "  <-- FAIL")
+        )
+        for a, b in diff[:3]:
+            print("   py:", a, "\n   R: ", b)
+        ok = ok and good
+    with GOLD_MEASURES.open(encoding="utf-8", newline="") as fh:
+        measures = [r["text"] for r in csv.DictReader(fh)] + generate_measures(n)
+    for label, settings in MEASURE_SETTINGS.items():
+        py, rr = python_measure_rows(measures, settings), r_measure_rows(measures, settings, tmp)
+        diff = [(a, b) for a, b in zip(py, rr, strict=False) if a != b]
+        good = len(py) == len(rr) and not diff
+        statuses = {
+            s: sum(1 for row in py if row[1] == s) for s in ("read", "ambiguous", "unreadable", "empty")
+        }
+        print(
+            f"measures, {label}: {len(py)} expressions, {len(diff)} differences  {statuses}"
+            + ("" if good else "  <-- FAIL")
         )
         for a, b in diff[:3]:
             print("   py:", a, "\n   R: ", b)
