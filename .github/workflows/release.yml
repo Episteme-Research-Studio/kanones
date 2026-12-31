@@ -1,0 +1,84 @@
+name: Release
+
+# Runs when a version tag (v0.1.0 ...) is pushed. Publishes the Python package to PyPI by
+# trusted publishing (no token stored anywhere), and attaches the wheel, the source
+# archive, the R source package and the agent skill to the GitHub release. Zenodo, once
+# connected to the repository, archives each GitHub release and mints its DOI.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          activate-environment: true
+      - name: Check that the tag, the package and the R package agree on the version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          py=$(python -c "import re;print(re.search(r'__version__ = \"(.+)\"', open('src/terminus/__init__.py').read())[1])")
+          r=$(sed -n 's/^Version: //p' r/terminus/DESCRIPTION)
+          echo "tag $tag, python $py, R $r"
+          test "$tag" = "$py" && test "$tag" = "$r"
+          grep -q "## \[$tag\]" CHANGELOG.md
+      - run: uv pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - run: python tools/build.py --check && python tools/build.py
+      - uses: r-lib/actions/setup-r@v2
+      - run: R CMD build --no-manual r/terminus && mv terminus_*.tar.gz dist/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/terminus-dates
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - run: mkdir pypi && mv dist/*.whl pypi/ && mv dist/terminus_dates-*.tar.gz pypi/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: pypi/
+
+  github-release:
+    needs: [build, pypi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - name: Release notes from the changelog
+        run: |
+          awk -v v="## [${GITHUB_REF_NAME#v}]" 'index($0, v)==1 {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          cat notes.md
+      - name: Create the release, or add the files to one made by hand
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --title "Terminus ${GITHUB_REF_NAME}" --notes-file notes.md
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

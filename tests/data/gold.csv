@@ -1,0 +1,227 @@
+text,status,start,end,label,rules
+1 BC,read,-1,-1,1 BC,T01
+AD 1,read,1,1,AD 1,T01
+14 BC,read,-14,-14,14 BC,T01
+AD 14,read,14,14,AD 14,T01
+99 BC,read,-99,-99,99 BC,T01
+AD 99,read,99,99,AD 99,T01
+100 BC,read,-100,-100,100 BC,T01
+AD 100,read,100,100,AD 100,T01
+350 BC,read,-350,-350,350 BC,T01
+AD 350,read,350,350,AD 350,T01
+480 BC,read,-480,-480,480 BC,T01
+AD 480,read,480,480,AD 480,T01
+776 BC,read,-776,-776,776 BC,T01
+AD 776,read,776,776,AD 776,T01
+c. 50 BC,read,-75,-25,75–25 BC,T01 T03
+c. AD 50,read,25,75,AD 25–75,T01 T03
+c. 323 BC,read,-348,-298,348–298 BC,T01 T03
+c. AD 323,read,298,348,AD 298–348,T01 T03
+c. 480 BC,read,-505,-455,505–455 BC,T01 T03
+c. AD 480,read,455,505,AD 455–505,T01 T03
+-1,read,-1,-1,1 BC,T02
+-350,read,-350,-350,350 BC,T02
+-1200,read,-1200,-1200,1200 BC,T02
+10s BC,read,-19,-10,19–10 BC,T05
+AD 10s,read,10,19,AD 10–19,T05
+350s BC,read,-359,-350,359–350 BC,T05
+AD 350s,read,350,359,AD 350–359,T05
+490s BC,read,-499,-490,499–490 BC,T05
+AD 490s,read,490,499,AD 490–499,T05
+1st c. BC,read,-100,-1,100–1 BC,T06
+1st century AD,read,1,100,AD 1–100,T06
+early 1st c. BC,read,-100,-67,100–67 BC,T06 T07
+early 1st c. AD,read,1,34,AD 1–34,T06 T07
+mid 1st c. BC,read,-66,-34,66–34 BC,T06 T07
+mid 1st c. AD,read,35,67,AD 35–67,T06 T07
+late 1st c. BC,read,-33,-1,33–1 BC,T06 T07
+late 1st c. AD,read,68,100,AD 68–100,T06 T07
+1st half of the 1st c. BC,read,-100,-51,100–51 BC,T06 T08
+2nd half of the 1st c. BC,read,-50,-1,50–1 BC,T06 T08
+1st quarter of the 1st c. AD,read,1,25,AD 1–25,T06 T09
+2nd quarter of the 1st c. AD,read,26,50,AD 26–50,T06 T09
+3rd quarter of the 1st c. AD,read,51,75,AD 51–75,T06 T09
+4th quarter of the 1st c. AD,read,76,100,AD 76–100,T06 T09
+2nd c. BC,read,-200,-101,200–101 BC,T06
+2nd century AD,read,101,200,AD 101–200,T06
+early 2nd c. BC,read,-200,-167,200–167 BC,T06 T07
+early 2nd c. AD,read,101,134,AD 101–134,T06 T07
+mid 2nd c. BC,read,-166,-134,166–134 BC,T06 T07
+mid 2nd c. AD,read,135,167,AD 135–167,T06 T07
+late 2nd c. BC,read,-133,-101,133–101 BC,T06 T07
+late 2nd c. AD,read,168,200,AD 168–200,T06 T07
+1st half of the 2nd c. BC,read,-200,-151,200–151 BC,T06 T08
+2nd half of the 2nd c. BC,read,-150,-101,150–101 BC,T06 T08
+1st quarter of the 2nd c. AD,read,101,125,AD 101–125,T06 T09
+2nd quarter of the 2nd c. AD,read,126,150,AD 126–150,T06 T09
+3rd quarter of the 2nd c. AD,read,151,175,AD 151–175,T06 T09
+4th quarter of the 2nd c. AD,read,176,200,AD 176–200,T06 T09
+3rd c. BC,read,-300,-201,300–201 BC,T06
+3rd century AD,read,201,300,AD 201–300,T06
+early 3rd c. BC,read,-300,-267,300–267 BC,T06 T07
+early 3rd c. AD,read,201,234,AD 201–234,T06 T07
+mid 3rd c. BC,read,-266,-234,266–234 BC,T06 T07
+mid 3rd c. AD,read,235,267,AD 235–267,T06 T07
+late 3rd c. BC,read,-233,-201,233–201 BC,T06 T07
+late 3rd c. AD,read,268,300,AD 268–300,T06 T07
+1st half of the 3rd c. BC,read,-300,-251,300–251 BC,T06 T08
+2nd half of the 3rd c. BC,read,-250,-201,250–201 BC,T06 T08
+1st quarter of the 3rd c. AD,read,201,225,AD 201–225,T06 T09
+2nd quarter of the 3rd c. AD,read,226,250,AD 226–250,T06 T09
+3rd quarter of the 3rd c. AD,read,251,275,AD 251–275,T06 T09
+4th quarter of the 3rd c. AD,read,276,300,AD 276–300,T06 T09
+4th c. BC,read,-400,-301,400–301 BC,T06
+4th century AD,read,301,400,AD 301–400,T06
+early 4th c. BC,read,-400,-367,400–367 BC,T06 T07
+early 4th c. AD,read,301,334,AD 301–334,T06 T07
+mid 4th c. BC,read,-366,-334,366–334 BC,T06 T07
+mid 4th c. AD,read,335,367,AD 335–367,T06 T07
+late 4th c. BC,read,-333,-301,333–301 BC,T06 T07
+late 4th c. AD,read,368,400,AD 368–400,T06 T07
+1st half of the 4th c. BC,read,-400,-351,400–351 BC,T06 T08
+2nd half of the 4th c. BC,read,-350,-301,350–301 BC,T06 T08
+1st quarter of the 4th c. AD,read,301,325,AD 301–325,T06 T09
+2nd quarter of the 4th c. AD,read,326,350,AD 326–350,T06 T09
+3rd quarter of the 4th c. AD,read,351,375,AD 351–375,T06 T09
+4th quarter of the 4th c. AD,read,376,400,AD 376–400,T06 T09
+5th c. BC,read,-500,-401,500–401 BC,T06
+5th century AD,read,401,500,AD 401–500,T06
+early 5th c. BC,read,-500,-467,500–467 BC,T06 T07
+early 5th c. AD,read,401,434,AD 401–434,T06 T07
+mid 5th c. BC,read,-466,-434,466–434 BC,T06 T07
+mid 5th c. AD,read,435,467,AD 435–467,T06 T07
+late 5th c. BC,read,-433,-401,433–401 BC,T06 T07
+late 5th c. AD,read,468,500,AD 468–500,T06 T07
+1st half of the 5th c. BC,read,-500,-451,500–451 BC,T06 T08
+2nd half of the 5th c. BC,read,-450,-401,450–401 BC,T06 T08
+1st quarter of the 5th c. AD,read,401,425,AD 401–425,T06 T09
+2nd quarter of the 5th c. AD,read,426,450,AD 426–450,T06 T09
+3rd quarter of the 5th c. AD,read,451,475,AD 451–475,T06 T09
+4th quarter of the 5th c. AD,read,476,500,AD 476–500,T06 T09
+6th c. BC,read,-600,-501,600–501 BC,T06
+6th century AD,read,501,600,AD 501–600,T06
+early 6th c. BC,read,-600,-567,600–567 BC,T06 T07
+early 6th c. AD,read,501,534,AD 501–534,T06 T07
+mid 6th c. BC,read,-566,-534,566–534 BC,T06 T07
+mid 6th c. AD,read,535,567,AD 535–567,T06 T07
+late 6th c. BC,read,-533,-501,533–501 BC,T06 T07
+late 6th c. AD,read,568,600,AD 568–600,T06 T07
+1st half of the 6th c. BC,read,-600,-551,600–551 BC,T06 T08
+2nd half of the 6th c. BC,read,-550,-501,550–501 BC,T06 T08
+1st quarter of the 6th c. AD,read,501,525,AD 501–525,T06 T09
+2nd quarter of the 6th c. AD,read,526,550,AD 526–550,T06 T09
+3rd quarter of the 6th c. AD,read,551,575,AD 551–575,T06 T09
+4th quarter of the 6th c. AD,read,576,600,AD 576–600,T06 T09
+7th c. BC,read,-700,-601,700–601 BC,T06
+7th century AD,read,601,700,AD 601–700,T06
+early 7th c. BC,read,-700,-667,700–667 BC,T06 T07
+early 7th c. AD,read,601,634,AD 601–634,T06 T07
+mid 7th c. BC,read,-666,-634,666–634 BC,T06 T07
+mid 7th c. AD,read,635,667,AD 635–667,T06 T07
+late 7th c. BC,read,-633,-601,633–601 BC,T06 T07
+late 7th c. AD,read,668,700,AD 668–700,T06 T07
+1st half of the 7th c. BC,read,-700,-651,700–651 BC,T06 T08
+2nd half of the 7th c. BC,read,-650,-601,650–601 BC,T06 T08
+1st quarter of the 7th c. AD,read,601,625,AD 601–625,T06 T09
+2nd quarter of the 7th c. AD,read,626,650,AD 626–650,T06 T09
+3rd quarter of the 7th c. AD,read,651,675,AD 651–675,T06 T09
+4th quarter of the 7th c. AD,read,676,700,AD 676–700,T06 T09
+8th c. BC,read,-800,-701,800–701 BC,T06
+8th century AD,read,701,800,AD 701–800,T06
+early 8th c. BC,read,-800,-767,800–767 BC,T06 T07
+early 8th c. AD,read,701,734,AD 701–734,T06 T07
+mid 8th c. BC,read,-766,-734,766–734 BC,T06 T07
+mid 8th c. AD,read,735,767,AD 735–767,T06 T07
+late 8th c. BC,read,-733,-701,733–701 BC,T06 T07
+late 8th c. AD,read,768,800,AD 768–800,T06 T07
+1st half of the 8th c. BC,read,-800,-751,800–751 BC,T06 T08
+2nd half of the 8th c. BC,read,-750,-701,750–701 BC,T06 T08
+1st quarter of the 8th c. AD,read,701,725,AD 701–725,T06 T09
+2nd quarter of the 8th c. AD,read,726,750,AD 726–750,T06 T09
+3rd quarter of the 8th c. AD,read,751,775,AD 751–775,T06 T09
+4th quarter of the 8th c. AD,read,776,800,AD 776–800,T06 T09
+9th c. BC,read,-900,-801,900–801 BC,T06
+9th century AD,read,801,900,AD 801–900,T06
+early 9th c. BC,read,-900,-867,900–867 BC,T06 T07
+early 9th c. AD,read,801,834,AD 801–834,T06 T07
+mid 9th c. BC,read,-866,-834,866–834 BC,T06 T07
+mid 9th c. AD,read,835,867,AD 835–867,T06 T07
+late 9th c. BC,read,-833,-801,833–801 BC,T06 T07
+late 9th c. AD,read,868,900,AD 868–900,T06 T07
+1st half of the 9th c. BC,read,-900,-851,900–851 BC,T06 T08
+2nd half of the 9th c. BC,read,-850,-801,850–801 BC,T06 T08
+1st quarter of the 9th c. AD,read,801,825,AD 801–825,T06 T09
+2nd quarter of the 9th c. AD,read,826,850,AD 826–850,T06 T09
+3rd quarter of the 9th c. AD,read,851,875,AD 851–875,T06 T09
+4th quarter of the 9th c. AD,read,876,900,AD 876–900,T06 T09
+10th c. BC,read,-1000,-901,1000–901 BC,T06
+10th century AD,read,901,1000,AD 901–1000,T06
+early 10th c. BC,read,-1000,-967,1000–967 BC,T06 T07
+early 10th c. AD,read,901,934,AD 901–934,T06 T07
+mid 10th c. BC,read,-966,-934,966–934 BC,T06 T07
+mid 10th c. AD,read,935,967,AD 935–967,T06 T07
+late 10th c. BC,read,-933,-901,933–901 BC,T06 T07
+late 10th c. AD,read,968,1000,AD 968–1000,T06 T07
+1st half of the 10th c. BC,read,-1000,-951,1000–951 BC,T06 T08
+2nd half of the 10th c. BC,read,-950,-901,950–901 BC,T06 T08
+1st quarter of the 10th c. AD,read,901,925,AD 901–925,T06 T09
+2nd quarter of the 10th c. AD,read,926,950,AD 926–950,T06 T09
+3rd quarter of the 10th c. AD,read,951,975,AD 951–975,T06 T09
+4th quarter of the 10th c. AD,read,976,1000,AD 976–1000,T06 T09
+480/79 BC,read,-480,-479,480–479 BC,T12
+480/479,read,-480,-479,480–479 BC,T12 T15
+366/5 BC,read,-366,-365,366–365 BC,T12
+366/365,read,-366,-365,366–365 BC,T12 T15
+101/0 BC,read,-101,-100,101–100 BC,T12
+101/100,read,-101,-100,101–100 BC,T12 T15
+Ol. 1.1,read,-776,-775,776–775 BC,T13
+Ol. 1.4,read,-773,-772,773–772 BC,T13
+Olympiad 1,read,-776,-772,776–772 BC,T13
+Ol. 75.1,read,-480,-479,480–479 BC,T13
+Ol. 75.4,read,-477,-476,477–476 BC,T13
+Olympiad 75,read,-480,-476,480–476 BC,T13
+Ol. 100.1,read,-380,-379,380–379 BC,T13
+Ol. 100.4,read,-377,-376,377–376 BC,T13
+Olympiad 100,read,-380,-376,380–376 BC,T13
+Ol. 111.1,read,-336,-335,336–335 BC,T13
+Ol. 111.4,read,-333,-332,333–332 BC,T13
+Olympiad 111,read,-336,-332,336–332 BC,T13
+400–350 BC,read,-400,-350,400–350 BC,T01 T10
+400 to 350 BC,read,-400,-350,400–350 BC,T01 T10
+450–25 BC,read,-450,-425,450–425 BC,T01 T10
+27 BC–AD 14,read,-27,14,27 BC–AD 14,T01 T10
+AD 14–37,read,14,37,AD 14–37,T01 T10
+400–350,read,-400,-350,400–350 BC,T01 T10 T15
+350–400,read,350,400,AD 350–400,T01 T10 T15
+4th–3rd c.,read,-400,-201,400–201 BC,T06 T10 T15
+3rd–4th c.,read,201,400,AD 201–400,T06 T10 T15
+4th–3rd c. BC,read,-400,-201,400–201 BC,T06 T10
+late 5th–early 4th c. BC,read,-433,-367,433–367 BC,T06 T07 T10
+Classical–Hellenistic,read,-480,-31,480–31 BC,T10 T14
+after 366 BC,read,-366,,366 BC or later,T01 T11
+not before 366/5 BC,read,-365,,365 BC or later,T11 T12
+before 323 BC,read,,-323,323 BC or earlier,T01 T11
+t.a.q. AD 79,read,,79,AD 79 or earlier,T01 T11
+Classical,read,-480,-323,480–323 BC,T14
+Late Classical,read,-400,-323,400–323 BC,T14
+Hellenistic period,read,-323,-31,323–31 BC,T14
+Augustan,read,-27,14,27 BC–AD 14,T14
+350 BC?,read,-350,-350,350 BC,T01 T04
+4th c. BC?,read,-400,-301,400–301 BC,T04 T06
+4th c.,ambiguous,,,,T15
+350,ambiguous,,,,T15
+c. 350,ambiguous,,,,T15
+350s,ambiguous,,,,T15
+early 4th century,ambiguous,,,,T15
+c. 4th century,ambiguous,,,,T15
+Hekatomnid,unreadable,,,,T16
+366/7 BC,unreadable,,,,T16
+350–400 BC,unreadable,,,,T16
+0 BC,unreadable,,,,T16
+0th c. BC,unreadable,,,,T16
+Ol. 100.5,unreadable,,,,T16
+-350 BC,unreadable,,,,T16
+Classical BC,unreadable,,,,T16
+350 BC AD,unreadable,,,,T16
+sometime,unreadable,,,,T16
+Ol.,unreadable,,,,T16

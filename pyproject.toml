@@ -1,0 +1,111 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terminus-dates"
+dynamic = ["version"]
+description = "Dates as scholars write them, read into year ranges with a stated reason: centuries, parts of centuries, archon years, Olympiads, named periods. Aoristic weights over time slices."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Denis Hakszer", email = "denis@epistemeresearchstudio.com" }]
+maintainers = [{ name = "Episteme Research Studio, s.r.o.", email = "denis@epistemeresearchstudio.com" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["chronology", "dates", "date ranges", "EDTF", "aoristic analysis", "archaeology", "ancient history",
+            "epigraphy", "digital humanities", "openrefine"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Sociology :: History",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://epistemeresearchstudio.com/workshop/terminus.html"
+Source = "https://github.com/Episteme-Research-Studio/terminus"
+Issues = "https://github.com/Episteme-Research-Studio/terminus/issues"
+Changelog = "https://github.com/Episteme-Research-Studio/terminus/blob/main/CHANGELOG.md"
+
+[project.scripts]
+terminus = "terminus.cli:main"
+
+[dependency-groups]
+test = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6.100"]
+lint = ["ruff>=0.8", "mypy>=1.13"]
+dev = [{ include-group = "test" }, { include-group = "lint" }, "build>=1.2", "twine>=6"]
+
+[tool.setuptools.dynamic]
+version = { attr = "terminus.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+terminus = ["py.typed"]
+
+# ---------------------------------------------------------------- tests
+
+[tool.pytest.ini_options]
+minversion = "7"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+filterwarnings = ["error"]
+xfail_strict = true
+
+[tool.coverage.run]
+source = ["terminus"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 95
+exclude_also = ["if __name__ == .__main__.:", "if TYPE_CHECKING:", "\\.\\.\\."]
+
+# ---------------------------------------------------------------- checks
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["skills/terminus/scripts/terminus"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "PT", "RUF", "N", "D", "ANN", "S", "PL", "PERF"]
+ignore = [
+  "D203", "D213", "D105", "D107",   # docstring layout: one style chosen (D211, D212)
+  "PLR2004",                        # the rulebook's numbers are named in RULES.md and the tests
+  "PLR0911",                        # one return per rule outcome reads best
+  "S101",                           # assert is how pytest tests are written
+  "RUF001", "RUF002", "RUF003",     # en dashes in labels are the point
+  "PERF203",                        # try/except per row is how errors name their row
+  "COM812", "ISC001",               # conflict with the formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "ANN401", "S", "PLR0915", "PLC0415", "N802"]
+"tests/crosscheck/**" = ["D", "ANN", "T201", "INP001"]
+"tools/**" = ["D", "T201", "INP001"]
+"skills/**" = ["D", "INP001"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests", "tools"]
+warn_unreachable = true

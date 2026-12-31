@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use Terminus, please cite the version you used."
+type: software
+title: "Terminus: dates as scholars write them, read into year ranges"
+abstract: >-
+  Terminus reads dates as they are written in catalogues, corpora and registries of the
+  Greek and Roman world (years, "c." dates, decades, centuries and their parts, ranges,
+  open ranges, Attic split years, Olympiads and named periods) into inclusive year ranges,
+  with a numbered rule and a stated reason for every reading. Dates it cannot read with
+  certainty are flagged, never guessed. It writes EDTF and aoristic weights over time
+  slices. Python package and command line, R package, OpenRefine service and agent skill,
+  which give the same answers.
+authors:
+  - family-names: Hakszer
+    given-names: Denis
+    orcid: "https://orcid.org/0000-0002-3354-7315"
+    affiliation: "Episteme Research Studio, s.r.o."
+    email: denis@epistemeresearchstudio.com
+version: 0.1.0
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/Episteme-Research-Studio/terminus"
+url: "https://epistemeresearchstudio.com/workshop/terminus.html"
+keywords:
+  - chronology
+  - dates
+  - EDTF
+  - aoristic analysis
+  - archaeology
+  - ancient history
+  - epigraphy
+  - digital humanities
+  - OpenRefine
