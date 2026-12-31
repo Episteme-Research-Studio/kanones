@@ -12,7 +12,7 @@ test_that("every row of the measures gold set reads as the Python package and th
 })
 
 test_that("reasons, readings and labels as in the Python package", {
-  want <- paste0("529.2\u2013532.8 m: 3 \u00d7 stadion (600 foot each) on the Attic standard, ",
+  want <- paste0("529.2\u2013532.8 m: 3 \u00d7 stadion (600 feet each) on the Attic standard, ",
                  "foot = 0.294\u20130.296 m (M01, M03, M09).")
   expect_equal(kn_measures("3 Attic stades")$reason, want)
   a <- kn_measures("3 stades")
@@ -61,4 +61,11 @@ test_that("a data frame with dates and measures", {
   expect_equal(names(out)[1:4], c("id", "date", "length", "date_status"))
   expect_equal(out$length_low, 3 * 600 * 0.294)
   expect_equal(out$length_label, "529.2\u2013532.8 m")
+})
+
+test_that("the base unit is plural only above one, as in Python", {
+  r <- kn_measures(c("2 iugera", "1 Attic talent", "1 Attic medimnos", "1 Attic foot", "3 sextarii"))
+  parts <- c("(28800 square feet each)", "(6000 drachms each)", "(192 kotylai each)", "(1 foot each)",
+             "(1/48 cubic foot each)")
+  expect_true(all(mapply(grepl, parts, r$reason, fixed = TRUE)))
 })

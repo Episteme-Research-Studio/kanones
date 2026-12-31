@@ -1,10 +1,11 @@
 # Kanones
 
-Reads dates as scholars write them (centuries, parts of centuries, split years, Olympiads,
-periods) into inclusive year ranges, with a numbered rule and a stated reason for every
-reading; flags what it cannot read, never guesses. Python package and CLI, R package,
-OpenRefine service and agent skill, which must give the same answers. Owner: Episteme
-Research Studio, s.r.o.
+Reads dates and measures as scholars write them into ranges: dates (centuries and their
+parts, split years, Olympiads, periods) into inclusive year ranges, measures (lengths,
+areas, volumes, weights on named standards) into modern ranges. Every reading gets a
+numbered rule and a stated reason; it flags what it cannot read and never guesses.
+Python package and CLI, R package, OpenRefine service and agent skill, which must give
+the same answers. Owner: Episteme Research Studio, s.r.o.
 
 ## Read first
 
@@ -24,12 +25,14 @@ Research Studio, s.r.o.
 
 ## Layout
 
-- `src/kanones/` one module per stage: `years`, `settings`, `normalise`, `grammar`, `periods`,
-  `read`, `weights`, `table`, `rules`, `service`, `cli`
+- `src/kanones/` shared: `errors`, `settings`, `rules`, `table`, `service`, `cli`
+- `src/kanones/dates/` one module per stage: `years`, `normalise`, `grammar`, `periods`, `read`, `weights`
+- `src/kanones/measures/` `units` (with `standards.csv` and `units.csv`, shared with R), `normalise`, `read`
 - `r/kanones/R/` one file per stage, the same rules; roxygen documentation
 - `skills/kanones/` the agent skill; `scripts/kanones/` and `references/RULES.md` are generated, never edited
 - `tests/unit`, `tests/integration`, `tests/property`, `tests/crosscheck`, `tests/openrefine`;
-  `tests/data/gold.csv` is written by `tests/data/make_gold.py`, which must never import kanones
+  `tests/data/gold.csv` and `gold_measures.csv` are written by `make_gold.py` and
+  `make_gold_measures.py`, which must never import kanones
 
 ## Conventions
 
@@ -39,7 +42,9 @@ Research Studio, s.r.o.
   `src/kanones/rules.py` (its examples are tests), record it in `docs/DECISIONS.md` and
   the changelog.
 - Regular expressions run in ASCII mode in Python, as PCRE does in R.
-- Never guess: a date that is not certain is `ambiguous` (with its readings) or `unreadable`
-  (with its reason). Never rewrite the user's text.
-- Errors in what the user gave (a setting, a column, a slice) raise `InputError` naming it.
+- Never guess: a value that is not certain is `ambiguous` (with its readings) or `unreadable`
+  (with its reason). A measure with no standard named is ambiguous unless only one fits or a
+  setting chooses one. Never rewrite the user's text.
+- A modern value of a standard comes from a cited source, in `standards.csv`, never from code.
+- Errors in what the user gave (a setting, a column, a slice, a standards table) raise `InputError` naming it.
 - Tests first for new behaviour. Keep `ruff`, strict `mypy` and coverage clean.

@@ -148,9 +148,23 @@ class Measure:
         out: dict[str, object] = {"text": self.text}
         out.update({c: row[f"x_{c}"] for c in COLUMNS})
         out.update(
-            {"low": self.low, "high": self.high, "approximate": self.approximate, "uncertain": self.uncertain}
+            {
+                "low": _tidy(self.low),
+                "high": _tidy(self.high),
+                "approximate": self.approximate,
+                "uncertain": self.uncertain,
+            }
         )
         return out
+
+
+def _tidy(x: float | None) -> float | None:
+    """Round away the noise of binary floating point (529.1999999999999 becomes 529.2)."""
+    return None if x is None else float(f"{x:.12g}")
+
+
+_PLURAL = {"foot": "feet", "kotyle": "kotylai", "libra": "librae"}
+"""Base units whose plural is not formed with -s (the rest take -s: drachms)."""
 
 
 @dataclass(frozen=True)
@@ -425,9 +439,10 @@ class MeasureReader:
     ) -> str:
         def desc(t: _Term) -> str:
             u = self._unit(t, key)
-            base = {1: "", 2: "square ", 3: "cubic "}[u.power] + (
-                "foot" if u.of.startswith("foot") else self._standard(u, key).base
-            )
+            word = "foot" if u.of.startswith("foot") else self._standard(u, key).base
+            if u.factor_value > 1:
+                word = _PLURAL.get(word, word + "s")
+            base = {1: "", 2: "square ", 3: "cubic "}[u.power] + word
             return f"{t.qty_text} \u00d7 {u.unit} ({u.factor} {base} each)"
 
         if right is None:

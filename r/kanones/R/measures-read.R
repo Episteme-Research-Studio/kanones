@@ -163,8 +163,12 @@
   desc <- function(t) {
     i <- .unit_for(t, key, tables)
     power <- tables$units$power[i]
-    base <- paste0(c("", "square ", "cubic ")[power],
-                   if (startsWith(tables$units$of[i], "foot")) "foot" else .standard_for(i, key, tables)$base)
+    word <- if (startsWith(tables$units$of[i], "foot")) "foot" else .standard_for(i, key, tables)$base
+    if (tables$units$factor_value[i] > 1) {
+      plural <- c(foot = "feet", kotyle = "kotylai", libra = "librae")
+      word <- if (word %in% names(plural)) plural[[word]] else paste0(word, "s")
+    }
+    base <- paste0(c("", "square ", "cubic ")[power], word)
     paste0(t$qty_text, " \u00d7 ", tables$units$unit[i], " (", tables$units$factor[i], " ", base, " each)")
   }
   all_desc <- function(ts) paste(vapply(ts, desc, character(1)), collapse = " + ")

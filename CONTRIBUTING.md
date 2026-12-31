@@ -6,9 +6,16 @@ Changes are welcome on those terms.
 
 ## Reporting a problem
 
-Open an issue with the date expressions that are read wrongly (or not read), what you
-expected, and the source of the convention you expected. A date form used in your field
-that no rule reads is a welcome report.
+Open an issue with the date or measure expressions that are read wrongly (or not read),
+what you expected, and the source of the convention you expected. A form used in your
+field that no rule reads is a welcome report.
+
+## Correcting a standard
+
+The modern value of a standard (the Attic foot, the Aeginetan drachm, ...) lives in
+`src/kanones/measures/standards.csv`, with its source. A correction needs the publication
+and page; the source column changes with the value, and `status` becomes `verified` only
+when someone has checked the value against the printed page.
 
 ## Changing a reading
 
@@ -24,7 +31,7 @@ report no differences.
 uv venv && uv pip install -e . --group dev
 ruff check . && ruff format --check . && mypy
 pytest --cov
-python tools/build.py                     # RULES.md, the skill's copy, R's gold set
+python tools/build.py                     # RULES.md, the skill's copy, R's gold sets and tables
 R CMD INSTALL r/kanones && python tests/crosscheck/crosscheck.py
 ```
 

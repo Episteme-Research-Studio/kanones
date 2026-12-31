@@ -122,14 +122,14 @@ def test_empty() -> None:
 
 def test_reason_for_a_single_term() -> None:
     assert read_measure("3 Attic stades").reason == (
-        "529.2–532.8 m: 3 × stadion (600 foot each) on the Attic standard, "
+        "529.2–532.8 m: 3 × stadion (600 feet each) on the Attic standard, "
         "foot = 0.294–0.296 m (M01, M03, M09)."
     )
 
 
 def test_reason_for_a_range_and_circa() -> None:
     assert read_measure("c. 30–40 Attic stades").reason == (
-        "4.763–7.814 km: a range (M05) from 30 to 40 × stadion (600 foot each) on the Attic standard, "
+        "4.763–7.814 km: a range (M05) from 30 to 40 × stadion (600 feet each) on the Attic standard, "
         'foot = 0.294–0.296 m (M01, M03, M09); "c." widens it by 10% each way (M06; circa_percent = 10).'
     )
 
@@ -225,9 +225,29 @@ def test_more_unreadable_reasons(text: str, why: str) -> None:
 
 def test_number_range_and_term_range_reasons() -> None:
     assert read_measure("3 to 5 Attic stades").reason == (
-        "529.2–888.0 m: a range (M05) from 3 to 5 × stadion (600 foot each) on the Attic standard, "
+        "529.2–888.0 m: a range (M05) from 3 to 5 × stadion (600 feet each) on the Attic standard, "
         "foot = 0.294–0.296 m (M01, M03, M09)."
     )
     m = read_measure("2 Attic feet 3 palms - 3 Attic feet")
     assert (m.label, m.rules) == ("0.8085–0.8880 m", ("M01", "M03", "M04", "M05", "M09"))
     assert "from 2 × pous (1 foot each) + 3 × palaiste (1/4 foot each) to 3 × pous" in m.reason
+
+
+@pytest.mark.parametrize(
+    ("text", "part"),
+    [
+        ("2 iugera", "(28800 square feet each)"),
+        ("1 Attic talent", "(6000 drachms each)"),
+        ("1 Attic medimnos", "(192 kotylai each)"),
+        ("1 Attic foot", "(1 foot each)"),
+        ("3 sextarii", "(1/48 cubic foot each)"),
+    ],
+)
+def test_the_base_unit_is_plural_only_above_one(text: str, part: str) -> None:
+    assert part in read_measure(text).reason
+
+
+def test_the_service_fields_carry_no_floating_point_noise() -> None:
+    flat = read_measure("3 Attic stades").as_flat()
+    assert (flat["low"], flat["high"]) == (529.2, 532.8)
+    assert read_measure("").as_flat()["low"] is None
