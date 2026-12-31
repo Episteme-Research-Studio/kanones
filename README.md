@@ -9,6 +9,8 @@
 *"2nd half of the 4th c. BC", "366/5", "Ol. 100.1"; "3 Attic stades", "2 iugera", "a talent of silver": each read by a numbered rule, with a stated reason, and never guessed.*
 
 [![CI](https://github.com/Episteme-Research-Studio/kanones/actions/workflows/ci.yml/badge.svg)](https://github.com/Episteme-Research-Studio/kanones/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/kanones?color=B08D3C)](https://pypi.org/project/kanones/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25851078.svg)](https://doi.org/10.5281/zenodo.25851078)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-1F2A44)](LICENSE)
 [![python](https://img.shields.io/badge/python-%E2%89%A53.11-1F2A44)](pyproject.toml)
 [![R](https://img.shields.io/badge/R-%E2%89%A54.1-1F2A44)](r/kanones/DESCRIPTION)
@@ -232,8 +234,11 @@ written in Greek or Latin script.
 
 ## Cite
 
-If Kanones is useful in your work, please cite the version you used; GitHub's *Cite this
-repository* gives APA and BibTeX from [CITATION.cff](CITATION.cff).
+If Kanones is useful in your work, please cite the version you used. Every version is
+archived on Zenodo: [10.5281/zenodo.25851078](https://doi.org/10.5281/zenodo.25851078)
+stands for all versions and resolves to the latest. The details are in
+[CITATION.cff](CITATION.cff), and GitHub's *Cite this repository* gives them in APA and
+BibTeX.
 
 ## Licence and authorship
 

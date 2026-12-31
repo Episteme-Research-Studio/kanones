@@ -19,6 +19,11 @@ authors:
     affiliation: "Episteme Research Studio, s.r.o."
     email: denis@epistemeresearchstudio.com
 version: 0.1.0
+doi: 10.5281/zenodo.25851078
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25851078
+    description: "All versions (the concept DOI); resolves to the latest version"
 date-released: "2026-12-31"
 license: MIT
 repository-code: "https://github.com/Episteme-Research-Studio/kanones"
