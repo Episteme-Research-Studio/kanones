@@ -9,11 +9,11 @@ in R, with the same names and the same order of steps.
 | 2 | `grammar.py` | `grammar.R` | One function per kind of end (year, decade, split year, century, Olympiad, period) turns a piece into an *atom*: its rules, its phrase, and a function from an era to its years |
 | 3 | `read.py` | `read.R` | The expression: one atom, a range of two (every cut at ` - ` is tried) or an open range; the era settled (written, carried across a range, the default, or the only one that fits); the status and the reason |
 | 4 | `weights.py` | `weights.R` | Time slices checked; each read date spread over them |
-| 5 | `table.py`, `cli.py`, `service.py` | `tm_read_column()` | CSV in and out, the command line, the OpenRefine service |
+| 5 | `table.py`, `cli.py`, `service.py` | `kn_read_column()` | CSV in and out, the command line, the OpenRefine service |
 
 Around them: `years` (the only place where historical and astronomical years meet),
 `settings` (the seven conventions), `periods` (the period tables), `rules` (the rulebook,
-source of `RULES.md`, `terminus explain` and a test for every example), `errors`.
+source of `RULES.md`, `kanones explain` and a test for every example), `errors`.
 
 ## Why atoms carry a function of the era
 

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use Terminus, please cite the version you used."
+message: "If you use Kanones, please cite the version you used."
 type: software
-title: "Terminus: dates as scholars write them, read into year ranges"
+title: "Kanones: dates as scholars write them, read into year ranges"
 abstract: >-
-  Terminus reads dates as they are written in catalogues, corpora and registries of the
+  Kanones reads dates as they are written in catalogues, corpora and registries of the
   Greek and Roman world (years, "c." dates, decades, centuries and their parts, ranges,
   open ranges, Attic split years, Olympiads and named periods) into inclusive year ranges,
   with a numbered rule and a stated reason for every reading. Dates it cannot read with
@@ -19,8 +19,8 @@ authors:
 version: 0.1.0
 date-released: "2026-12-31"
 license: MIT
-repository-code: "https://github.com/Episteme-Research-Studio/terminus"
-url: "https://epistemeresearchstudio.com/workshop/terminus.html"
+repository-code: "https://github.com/Episteme-Research-Studio/kanones"
+url: "https://epistemeresearchstudio.com/workshop/kanones.html"
 keywords:
   - chronology
   - dates

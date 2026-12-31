@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from terminus.normalise import normalise
+from kanones.dates.normalise import normalise
 
 
 @pytest.mark.parametrize(

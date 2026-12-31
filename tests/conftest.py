@@ -1,4 +1,4 @@
-"""Shared settings for the Terminus test suite."""
+"""Shared settings for the Kanones test suite."""
 
 from __future__ import annotations
 

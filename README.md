@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="docs/assets/terminus-mark.svg" alt="Terminus" width="96" height="96">
+<img src="docs/assets/kanones-mark.svg" alt="Kanones" width="96" height="96">
 
-# Terminus
+# Kanones
 
 ### Dates as scholars write them, read into year ranges
 
 *"c. 350 BC", "2nd half of the 4th c. BC", "366/5", "Ol. 100.1", "Hellenistic": each read by a numbered rule, with a stated reason, and never guessed.*
 
-[![CI](https://github.com/Episteme-Research-Studio/terminus/actions/workflows/ci.yml/badge.svg)](https://github.com/Episteme-Research-Studio/terminus/actions/workflows/ci.yml)
+[![CI](https://github.com/Episteme-Research-Studio/kanones/actions/workflows/ci.yml/badge.svg)](https://github.com/Episteme-Research-Studio/kanones/actions/workflows/ci.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-1F2A44)](LICENSE)
 [![python](https://img.shields.io/badge/python-%E2%89%A53.11-1F2A44)](pyproject.toml)
-[![R](https://img.shields.io/badge/R-%E2%89%A54.1-1F2A44)](r/terminus/DESCRIPTION)
-[![Agent Skills](https://img.shields.io/badge/agent%20skill-Claude%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20Gemini-B08D3C)](skills/terminus/SKILL.md)
+[![R](https://img.shields.io/badge/R-%E2%89%A54.1-1F2A44)](r/kanones/DESCRIPTION)
+[![Agent Skills](https://img.shields.io/badge/agent%20skill-Claude%20%C2%B7%20Codex%20%C2%B7%20Copilot%20%C2%B7%20Gemini-B08D3C)](skills/kanones/SKILL.md)
 
 [The rules](#the-rules) · [Python](#python) · [R](#r) · [OpenRefine](#openrefine) · [Agent skill](#agent-skill) · [What it has been tested on](#what-it-has-been-tested-on) · [Rulebook](RULES.md)
 
@@ -27,7 +27,7 @@ conventions used. Two errors pass unnoticed: 350 BC counted as year −350 in a 
 needs −349 (there is no year 0), and "early" meaning a third of a century in one row and a
 quarter in the next.
 
-Terminus reads each date by one of sixteen numbered rules and returns its first and last
+Kanones reads each date by one of sixteen numbered rules and returns its first and last
 year, the rules it used, and a reason a reader can check:
 
 | Written | Read as | Rules | Reason |
@@ -49,10 +49,10 @@ It comes in four forms that give the same answers:
 
 | Form | For | Start with |
 | --- | --- | --- |
-| Python package and command line | any pipeline; CSV in, CSV out | `pip install terminus-dates` |
-| R package | archaeologists and historians who work in R | `tm_read_column(df, "date")` |
-| OpenRefine service | cleaning a date column where the catalogue is edited | `terminus serve` |
-| Agent skill | researchers who work with Claude, ChatGPT/Codex, GitHub Copilot or Gemini | `skills/terminus/` |
+| Python package and command line | any pipeline; CSV in, CSV out | `pip install kanones` |
+| R package | archaeologists and historians who work in R | `kn_read_column(df, "date")` |
+| OpenRefine service | cleaning a date column where the catalogue is edited | `kanones serve` |
+| Agent skill | researchers who work with Claude, ChatGPT/Codex, GitHub Copilot or Gemini | `skills/kanones/` |
 
 It needs nothing but the standard library (Python 3.11+) or `stringi` (R 4.1+), and it
 never touches the network except to answer OpenRefine on your own machine.
@@ -79,7 +79,7 @@ never touches the network except to answer OpenRefine on your own machine.
 | T16 | Unreadable | anything else, with the reason |
 
 [RULES.md](RULES.md) gives each rule in full, with examples that are also tests. Seven
-conventions on which scholars differ are settings, kept in a `terminus.toml` beside the
+conventions on which scholars differ are settings, kept in a `kanones.toml` beside the
 data and recorded with every result:
 
 ```toml
@@ -98,11 +98,11 @@ whose argument depends on period bounds should supply its own.
 ## Python
 
 ```sh
-pip install terminus-dates
+pip install kanones
 ```
 
 ```python
-from terminus import read
+from kanones import read
 
 d = read("2nd half of the 4th c. BC")
 d.start, d.end, d.label, d.edtf  # (-350, -301, '350–301 BC', '-0349/-0300')
@@ -112,9 +112,9 @@ d.rules, d.reason  # (('T06', 'T08'), '350–301 BC: the second half of a centur
 On the command line:
 
 ```sh
-terminus parse "c. 350 BC" "366/5"
-terminus read corpus.csv --column date --out dated.csv --slices slices.csv
-terminus explain T07
+kanones parse "c. 350 BC" "366/5"
+kanones read corpus.csv --column date --out dated.csv --slices slices.csv
+kanones explain T07
 ```
 
 `read` adds `date_status`, `date_start`, `date_end`, `date_label`, `date_edtf`,
@@ -125,10 +125,10 @@ after the original columns, and with `--slices` a weight per slice (`date_w_<lab
 ## R
 
 ```r
-# install.packages("terminus", repos = "https://episteme-research-studio.r-universe.dev")
-library(terminus)
-tm_read(c("c. 350 BC", "2nd half of the 4th c. BC", "4th c."))
-df <- tm_read_column(df, "date", slices = tm_slices(c("I", "II"), c(-480, -454), c(-455, -413)))
+# install.packages("kanones", repos = "https://episteme-research-studio.r-universe.dev")
+library(kanones)
+kn_read(c("c. 350 BC", "2nd half of the 4th c. BC", "4th c."))
+df <- kn_read_column(df, "date", slices = kn_slices(c("I", "II"), c(-480, -454), c(-455, -413)))
 ```
 
 The weights feed straight into aoristic packages such as datplot.
@@ -136,7 +136,7 @@ The weights feed straight into aoristic packages such as datplot.
 ## OpenRefine
 
 ```sh
-terminus serve          # http://127.0.0.1:8732
+kanones serve          # http://127.0.0.1:8732
 ```
 
 On the date column: *Edit column → Add column by fetching URLs*, with the expression
@@ -146,24 +146,24 @@ this column* with `value.parseJson()["label"]` (or `start`, `end`, `status`, `ru
 
 ## Agent skill
 
-`skills/terminus/` is an [Agent Skill](https://agentskills.io) with the package bundled.
+`skills/kanones/` is an [Agent Skill](https://agentskills.io) with the package bundled.
 It tells the agent to read the column, list what was not read with its reasons, ask the
 person how to settle each group, and never rewrite the dates or settle an ambiguity
 itself. Install it in Claude, Codex, Copilot or Gemini from this repository, or download
-`terminus.skill` from a release.
+`kanones.skill` from a release.
 
 ## What it has been tested on
 
 | Test | Result |
 | --- | --- |
-| Gold set: 226 expressions, worked out by a script that does not use Terminus | all read as expected, in Python and in R |
+| Gold set: 226 expressions, worked out by a script that does not use Kanones | all read as expected, in Python and in R |
 | Crosscheck: every column, reason included, on 3,226 dates under four settings | 0 differences between Python and R |
 | A real OpenRefine 3.10, the gold set through the service | 226 of 226 rows as expected |
 | Property tests: parts tile their century, ranges never run backwards, weights sum to 1, any text gets a status | thousands of cases each |
 | Python: ruff, strict mypy, 538 tests, coverage | 99% |
 | R: lintr, testthat, `R CMD check --as-cran` | 0 lints, 99% coverage, no warnings |
 
-What this does not establish: how much of a real catalogue Terminus reads. That needs a
+What this does not establish: how much of a real catalogue Kanones reads. That needs a
 published dataset with free-text dates and expert numeric dates beside them; it is the
 next benchmark.
 
@@ -175,7 +175,7 @@ reigns (planned for 0.2 and 0.3; a period table can cover rulers meanwhile).
 
 ## Cite
 
-If Terminus is useful in your work, please cite the version you used; GitHub's *Cite this
+If Kanones is useful in your work, please cite the version you used; GitHub's *Cite this
 repository* gives APA and BibTeX from [CITATION.cff](CITATION.cff).
 
 ## Licence and authorship

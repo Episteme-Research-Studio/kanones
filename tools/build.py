@@ -4,9 +4,9 @@
     python tools/build.py --check   # exit 1 if any generated file differs from its source
 
 Generated, and committed so that each can be used straight from the repository:
-- RULES.md and skills/terminus/references/RULES.md, from src/terminus/rules.py
-- skills/terminus/scripts/terminus/, a copy of src/terminus/
-- r/terminus/inst/extdata/gold.csv, a copy of tests/data/gold.csv
+- RULES.md and skills/kanones/references/RULES.md, from src/kanones/rules.py
+- skills/kanones/scripts/kanones/, a copy of src/kanones/
+- r/kanones/inst/extdata/gold.csv, a copy of tests/data/gold.csv
 """
 
 from __future__ import annotations
@@ -21,20 +21,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from terminus import DEFAULT, __version__  # noqa: E402
-from terminus.rules import RULES  # noqa: E402
+from kanones import DEFAULT, __version__  # noqa: E402
+from kanones.rules import RULES  # noqa: E402
 
-SRC = ROOT / "src" / "terminus"
-SKILL = ROOT / "skills" / "terminus"
-BUNDLED = SKILL / "scripts" / "terminus"
-GOLD, R_GOLD = ROOT / "tests" / "data" / "gold.csv", ROOT / "r" / "terminus" / "inst" / "extdata" / "gold.csv"
+SRC = ROOT / "src" / "kanones"
+SKILL = ROOT / "skills" / "kanones"
+BUNDLED = SKILL / "scripts" / "kanones"
+GOLD, R_GOLD = ROOT / "tests" / "data" / "gold.csv", ROOT / "r" / "kanones" / "inst" / "extdata" / "gold.csv"
 RULES_MD = (ROOT / "RULES.md", SKILL / "references" / "RULES.md")
 
 
 def rules_md() -> str:
     """Return the rulebook as Markdown."""
     out = [
-        f"# The Terminus rulebook (version {__version__})",
+        f"# The Kanones rulebook (version {__version__})",
         "",
         "Every reading names the rules it used. Ranges are inclusive and in historical years",
         "(-350 is 350 BC; there is no year 0). Each example below is a test.",
@@ -57,11 +57,11 @@ def rules_md() -> str:
 def drift() -> list[str]:
     """Return the generated files that differ from their sources."""
     out = [str(p.relative_to(ROOT)) for p in RULES_MD if not p.exists() or p.read_text("utf-8") != rules_md()]
-    want = {p.name for p in SRC.glob("*.py")}
-    have = {p.name for p in BUNDLED.glob("*.py")} if BUNDLED.exists() else set()
-    out += [f"skills/terminus/scripts/terminus/{n}" for n in sorted(want ^ have)]
+    want = {str(p.relative_to(SRC)) for p in SRC.rglob("*.py")}
+    have = {str(p.relative_to(BUNDLED)) for p in BUNDLED.rglob("*.py")} if BUNDLED.exists() else set()
+    out += [f"skills/kanones/scripts/kanones/{n}" for n in sorted(want ^ have)]
     out += [
-        f"skills/terminus/scripts/terminus/{n}"
+        f"skills/kanones/scripts/kanones/{n}"
         for n in sorted(want & have)
         if not filecmp.cmp(SRC / n, BUNDLED / n, shallow=False)
     ]
@@ -78,16 +78,18 @@ def write(dist: Path) -> Path:
     if BUNDLED.exists():
         shutil.rmtree(BUNDLED)
     BUNDLED.mkdir(parents=True)
-    for p in sorted(SRC.glob("*.py")):
-        shutil.copy2(p, BUNDLED / p.name)
+    for p in sorted(SRC.rglob("*.py")):
+        target = BUNDLED / p.relative_to(SRC)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, target)
     R_GOLD.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(GOLD, R_GOLD)
     dist.mkdir(parents=True, exist_ok=True)
-    out = dist / "terminus.skill"
+    out = dist / "kanones.skill"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(SKILL.rglob("*")):
             if p.is_file() and "__pycache__" not in p.parts:
-                z.write(p, Path("terminus") / p.relative_to(SKILL))
+                z.write(p, Path("kanones") / p.relative_to(SKILL))
     return out
 
 

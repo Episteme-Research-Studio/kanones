@@ -1,4 +1,4 @@
-"""Compare the Python and R versions of Terminus on the same dates. Exit 1 on any difference.
+"""Compare the Python and R versions of Kanones on the same dates. Exit 1 on any difference.
 
 Every column is compared, the reason included, on the gold set and on N generated
 expressions (default 3,000), under the default settings and three others. Needs Rscript
@@ -17,7 +17,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from terminus import COLUMNS, read_all, settings_from
+from kanones import COLUMNS, read_all, settings_from
 
 HERE = Path(__file__).parent
 GOLD = HERE.parent / "data" / "gold.csv"
@@ -36,7 +36,7 @@ def r_call(settings: dict[str, object]) -> str:
             return "TRUE" if v else "FALSE"
         return f'"{v}"' if isinstance(v, str) else str(v)
 
-    return "tm_settings(" + ", ".join(f"{k} = {val(v)}" for k, v in settings.items()) + ")"
+    return "kn_settings(" + ", ".join(f"{k} = {val(v)}" for k, v in settings.items()) + ")"
 
 
 def generate(n: int, seed: int = 2027) -> list[str]:
@@ -127,8 +127,8 @@ def r_rows(texts: list[str], settings: dict[str, object], tmp: Path) -> list[lis
     src, dst = tmp / "in.txt", tmp / "out.csv"
     src.write_text("\n".join(texts) + "\n", encoding="utf-8")
     code = (
-        "suppressMessages(library(terminus)); "
-        f'x <- readLines("{src.as_posix()}", encoding = "UTF-8"); r <- tm_read(x, {r_call(settings)}); '
+        "suppressMessages(library(kanones)); "
+        f'x <- readLines("{src.as_posix()}", encoding = "UTF-8"); r <- kn_read(x, {r_call(settings)}); '
         "num <- function(v) ifelse(is.na(v), '', vapply(v, function(y) if (is.na(y)) '' else "
         "formatC(y, format = 'd', big.mark = ''), character(1))); "
         "r$start <- num(r$start); r$end <- num(r$end); "

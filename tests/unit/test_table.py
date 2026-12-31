@@ -1,4 +1,4 @@
-"""Tables: a CSV in, the same CSV with Terminus's columns added."""
+"""Tables: a CSV in, the same CSV with Kanones's columns added."""
 
 from __future__ import annotations
 
@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from terminus import InputError
-from terminus.table import date_rows, date_table
-from terminus.weights import slices_from
+from kanones import InputError
+from kanones.table import date_rows, date_table
+from kanones.dates.weights import slices_from
 
 
 def write(tmp: Path, text: str, name: str = "in.csv") -> Path:

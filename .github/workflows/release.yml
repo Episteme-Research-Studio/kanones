@@ -24,8 +24,8 @@ jobs:
       - name: Check that the tag, the package and the R package agree on the version
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          py=$(python -c "import re;print(re.search(r'__version__ = \"(.+)\"', open('src/terminus/__init__.py').read())[1])")
-          r=$(sed -n 's/^Version: //p' r/terminus/DESCRIPTION)
+          py=$(python -c "import re;print(re.search(r'__version__ = \"(.+)\"', open('src/kanones/__init__.py').read())[1])")
+          r=$(sed -n 's/^Version: //p' r/kanones/DESCRIPTION)
           echo "tag $tag, python $py, R $r"
           test "$tag" = "$py" && test "$tag" = "$r"
           grep -q "## \[$tag\]" CHANGELOG.md
@@ -34,7 +34,7 @@ jobs:
       - run: twine check --strict dist/*
       - run: python tools/build.py --check && python tools/build.py
       - uses: r-lib/actions/setup-r@v2
-      - run: R CMD build --no-manual r/terminus && mv terminus_*.tar.gz dist/
+      - run: R CMD build --no-manual r/kanones && mv kanones_*.tar.gz dist/
       - uses: actions/upload-artifact@v7
         with:
           name: dist
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/terminus-dates
+      url: https://pypi.org/p/kanones
     permissions:
       id-token: write
     steps:
@@ -53,7 +53,7 @@ jobs:
         with:
           name: dist
           path: dist/
-      - run: mkdir pypi && mv dist/*.whl pypi/ && mv dist/terminus_dates-*.tar.gz pypi/
+      - run: mkdir pypi && mv dist/*.whl pypi/ && mv dist/kanones-*.tar.gz pypi/
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: pypi/
@@ -78,7 +78,7 @@ jobs:
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" dist/* --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/* --title "Terminus ${GITHUB_REF_NAME}" --notes-file notes.md
+            gh release create "$GITHUB_REF_NAME" dist/* --title "Kanones ${GITHUB_REF_NAME}" --notes-file notes.md
           fi
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,7 +1,7 @@
 {
-  "title": "Terminus: dates as scholars write them, read into year ranges",
+  "title": "Kanones: dates as scholars write them, read into year ranges",
   "upload_type": "software",
-  "description": "<p>Terminus reads dates as they are written in catalogues, corpora and registries of the Greek and Roman world (years, c. dates, decades, centuries and their parts, ranges, open ranges, Attic split years, Olympiads and named periods) into inclusive year ranges, with a numbered rule and a stated reason for every reading. Dates it cannot read with certainty are flagged, never guessed. It writes EDTF and aoristic weights over time slices.</p><p>Python package and command line, R package, OpenRefine service and agent skill, which give the same answers.</p>",
+  "description": "<p>Kanones reads dates as they are written in catalogues, corpora and registries of the Greek and Roman world (years, c. dates, decades, centuries and their parts, ranges, open ranges, Attic split years, Olympiads and named periods) into inclusive year ranges, with a numbered rule and a stated reason for every reading. Dates it cannot read with certainty are flagged, never guessed. It writes EDTF and aoristic weights over time slices.</p><p>Python package and command line, R package, OpenRefine service and agent skill, which give the same answers.</p>",
   "creators": [
     {
       "name": "Hakszer, Denis",
@@ -24,7 +24,7 @@
   "language": "eng",
   "related_identifiers": [
     {
-      "identifier": "https://epistemeresearchstudio.com/workshop/terminus.html",
+      "identifier": "https://epistemeresearchstudio.com/workshop/kanones.html",
       "relation": "isDocumentedBy",
       "resource_type": "other"
     }

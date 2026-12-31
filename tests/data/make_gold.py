@@ -1,4 +1,4 @@
-"""Write gold.csv: expressions and their expected readings, worked out here without Terminus.
+"""Write gold.csv: expressions and their expected readings, worked out here without Kanones.
 
 The arithmetic below is deliberately independent of the package (no import from it), so
 that the gold set checks the code rather than repeating it. Run it only to extend the set;
@@ -17,7 +17,7 @@ D = "\u2013"
 
 
 def lab(a: int | None, b: int | None) -> str:
-    """Label a range, independently of terminus.years."""
+    """Label a range, independently of kanones.years."""
 
     def one(y: int) -> str:
         return f"{-y} BC" if y < 0 else f"AD {y}"

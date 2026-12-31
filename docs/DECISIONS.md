@@ -33,13 +33,13 @@ The tool must install anywhere, including a bundled agent skill and air-gapped a
 ## ADR-007: Python 3.11 and later
 `tomllib` is in the standard library from 3.11; 3.10 reached end of life in October 2026.
 
-## ADR-008: The distribution is called terminus-dates
-`terminus` on PyPI belongs to an unrelated package. The import name stays `terminus`, and
-the R package is `terminus`.
+## ADR-008: The distribution is called kanones
+`kanones` on PyPI belongs to an unrelated package. The import name stays `kanones`, and
+the R package is `kanones`.
 
 ## ADR-009: Years from 9999 BC to AD 9999
 EDTF needs a different notation beyond four figures, and the R package works in doubles.
-Terminus is for historical dates; anything beyond is unreadable with that reason.
+Kanones is for historical dates; anything beyond is unreadable with that reason.
 
 ## ADR-010: The service returns the CSV columns
 OpenRefine works in cells: a JSON list of rules arrives as the text `["T01"]`. The service

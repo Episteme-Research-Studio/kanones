@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "terminus-dates"
+name = "kanones"
 dynamic = ["version"]
 description = "Dates as scholars write them, read into year ranges with a stated reason: centuries, parts of centuries, archon years, Olympiads, named periods. Aoristic weights over time slices."
 readme = "README.md"
@@ -33,13 +33,13 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://epistemeresearchstudio.com/workshop/terminus.html"
-Source = "https://github.com/Episteme-Research-Studio/terminus"
-Issues = "https://github.com/Episteme-Research-Studio/terminus/issues"
-Changelog = "https://github.com/Episteme-Research-Studio/terminus/blob/main/CHANGELOG.md"
+Homepage = "https://epistemeresearchstudio.com/workshop/kanones.html"
+Source = "https://github.com/Episteme-Research-Studio/kanones"
+Issues = "https://github.com/Episteme-Research-Studio/kanones/issues"
+Changelog = "https://github.com/Episteme-Research-Studio/kanones/blob/main/CHANGELOG.md"
 
 [project.scripts]
-terminus = "terminus.cli:main"
+kanones = "kanones.cli:main"
 
 [dependency-groups]
 test = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6.100"]
@@ -47,13 +47,13 @@ lint = ["ruff>=0.8", "mypy>=1.13"]
 dev = [{ include-group = "test" }, { include-group = "lint" }, "build>=1.2", "twine>=6"]
 
 [tool.setuptools.dynamic]
-version = { attr = "terminus.__version__" }
+version = { attr = "kanones.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-terminus = ["py.typed"]
+kanones = ["py.typed"]
 
 # ---------------------------------------------------------------- tests
 
@@ -66,7 +66,7 @@ filterwarnings = ["error"]
 xfail_strict = true
 
 [tool.coverage.run]
-source = ["terminus"]
+source = ["kanones"]
 branch = true
 
 [tool.coverage.report]
@@ -81,7 +81,7 @@ exclude_also = ["if __name__ == .__main__.:", "if TYPE_CHECKING:", "\\.\\.\\."]
 line-length = 110
 target-version = "py311"
 src = ["src", "tests"]
-extend-exclude = ["skills/terminus/scripts/terminus"]
+extend-exclude = ["skills/kanones/scripts/kanones"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "PT", "RUF", "N", "D", "ANN", "S", "PL", "PERF"]

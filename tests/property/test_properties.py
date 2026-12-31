@@ -7,9 +7,9 @@ from itertools import pairwise
 from hypothesis import given
 from hypothesis import strategies as st
 
-from terminus import read, settings_from
-from terminus.weights import slices_from, weights
-from terminus.years import add, from_astronomical, span, to_astronomical
+from kanones import read, settings_from
+from kanones.dates.weights import slices_from, weights
+from kanones.dates.years import add, from_astronomical, span, to_astronomical
 
 years = st.integers(min_value=-3000, max_value=2100).filter(lambda y: y != 0)
 centuries = st.integers(min_value=1, max_value=30)

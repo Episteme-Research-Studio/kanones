@@ -1,0 +1,29 @@
+Package: kanones
+Type: Package
+Title: Read Dates as Scholars Write Them into Year Ranges
+Version: 0.1.0
+Authors@R: c(
+    person("Denis", "Hakszer", email = "denis@epistemeresearchstudio.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-3354-7315")),
+    person("Episteme Research Studio, s.r.o.", role = c("cph", "fnd")))
+Description: Reads dates as they are written in catalogues, corpora and
+    registries of the Greek and Roman world (years, "c." dates, decades,
+    centuries and their early, middle and late parts, halves and quarters,
+    ranges, open ranges, Attic split years, Olympiads and named periods) into
+    inclusive year ranges, with a stated reason and a numbered rule for every
+    reading. Dates it cannot read with certainty are flagged as ambiguous or
+    unreadable, never guessed. Writes the Extended Date/Time Format (EDTF) of
+    the Library of Congress, and spreads read dates over time slices as
+    aoristic weights. A port of the 'Python' package of the same name, rule
+    for rule.
+License: MIT + file LICENSE
+URL: https://epistemeresearchstudio.com/workshop/kanones.html,
+    https://github.com/Episteme-Research-Studio/kanones
+BugReports: https://github.com/Episteme-Research-Studio/kanones/issues
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports: stringi, utils
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

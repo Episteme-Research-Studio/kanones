@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from terminus import InputError
-from terminus.settings import DEFAULT, Settings, load_settings, settings_from
+from kanones import InputError
+from kanones.settings import DEFAULT, Settings, load_settings, settings_from
 
 
 def test_defaults_are_the_rulebook_defaults() -> None:
@@ -57,7 +57,7 @@ def test_describe_lists_every_setting() -> None:
 
 
 def test_load_from_toml(tmp_path: Path) -> None:
-    p = tmp_path / "terminus.toml"
+    p = tmp_path / "kanones.toml"
     p.write_text(
         '# my project\ncirca_years = 10\nparts = "quarters"\nopen_inclusive = false\n', encoding="utf-8"
     )
@@ -66,27 +66,27 @@ def test_load_from_toml(tmp_path: Path) -> None:
 
 
 def test_periods_path_is_relative_to_the_settings_file(tmp_path: Path) -> None:
-    p = tmp_path / "terminus.toml"
+    p = tmp_path / "kanones.toml"
     p.write_text('periods = "my-periods.csv"\n', encoding="utf-8")
     assert load_settings(p).periods == str(tmp_path / "my-periods.csv")
 
 
 def test_load_names_the_file_on_bad_toml(tmp_path: Path) -> None:
-    p = tmp_path / "terminus.toml"
+    p = tmp_path / "kanones.toml"
     p.write_text("circa_years = = 3\n", encoding="utf-8")
-    with pytest.raises(InputError, match=r"terminus\.toml"):
+    with pytest.raises(InputError, match=r"kanones\.toml"):
         load_settings(p)
 
 
 def test_load_rejects_tables(tmp_path: Path) -> None:
-    p = tmp_path / "terminus.toml"
+    p = tmp_path / "kanones.toml"
     p.write_text("[section]\ncirca_years = 3\n", encoding="utf-8")
     with pytest.raises(InputError, match="flat"):
         load_settings(p)
 
 
 def test_load_names_the_file_on_a_bad_value(tmp_path: Path) -> None:
-    p = tmp_path / "terminus.toml"
+    p = tmp_path / "kanones.toml"
     p.write_text("circa_years = -4\n", encoding="utf-8")
-    with pytest.raises(InputError, match=r"terminus\.toml: circa_years"):
+    with pytest.raises(InputError, match=r"kanones\.toml: circa_years"):
         load_settings(p)

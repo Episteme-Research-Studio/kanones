@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from terminus import read
+from kanones import read
 
 GOLD = Path(__file__).resolve().parents[1] / "data" / "gold.csv"
 with GOLD.open(encoding="utf-8", newline="") as fh:

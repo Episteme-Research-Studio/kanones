@@ -9,7 +9,7 @@
 | Integration | `tests/integration/` | The command line, the service over real HTTP, the skill as an agent runs it, the generated files |
 | Crosscheck | `tests/crosscheck/crosscheck.py` | Python and R agree on every column, the reason included, on the gold set and 3,000 generated dates under four settings |
 | OpenRefine | `tests/openrefine/run_openrefine.py` | A real OpenRefine reads the gold set's dates through the service as the gold set says |
-| R | `r/terminus/tests/testthat/` and `R CMD check --as-cran` | The R package on its own, documented, on Linux, macOS and Windows |
+| R | `r/kanones/tests/testthat/` and `R CMD check --as-cran` | The R package on its own, documented, on Linux, macOS and Windows |
 
 CI runs all of it on every push. Property tests use a fixed seed in CI
 (`HYPOTHESIS_PROFILE=ci`). Coverage below 95% fails the build.

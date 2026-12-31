@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from terminus import InputError, Reader, settings_from
-from terminus.periods import BUILT_IN, Periods, load_periods
+from kanones import InputError, Reader, settings_from
+from kanones.dates.periods import BUILT_IN, Periods, load_periods
 
 
 def test_built_in_table_is_well_formed() -> None:

@@ -11,8 +11,8 @@ from collections.abc import Iterator
 
 import pytest
 
-from terminus import settings_from
-from terminus.service import make_server
+from kanones import settings_from
+from kanones.service import make_server
 
 
 @pytest.fixture
@@ -55,7 +55,7 @@ def test_read_ambiguous_lists_readings(base: str) -> None:
 
 
 def test_fields_are_the_csv_columns(base: str) -> None:
-    from terminus import COLUMNS
+    from kanones import COLUMNS
 
     _, body = get(f"{base}/read?text=350")
     assert list(body) == ["text", *COLUMNS]
@@ -64,7 +64,7 @@ def test_fields_are_the_csv_columns(base: str) -> None:
 def test_info(base: str) -> None:
     code, body = get(f"{base}/")
     assert code == 200
-    assert body["service"] == "terminus"
+    assert body["service"] == "kanones"
     assert "circa_years = 10" in str(body["settings"])
 
 

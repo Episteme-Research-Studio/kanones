@@ -33,7 +33,7 @@ jobs:
       - run: mypy
       - run: python tools/build.py --check
       - run: uv pip install "git+https://github.com/agentskills/agentskills#subdirectory=skills-ref"
-      - run: skills-ref validate skills/terminus
+      - run: skills-ref validate skills/kanones
 
   python:
     name: Python ${{ matrix.python }} on ${{ matrix.os }}
@@ -71,12 +71,12 @@ jobs:
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          working-directory: r/terminus
+          working-directory: r/kanones
           extra-packages: any::rcmdcheck
           needs: check
       - uses: r-lib/actions/check-r-package@v2
         with:
-          working-directory: r/terminus
+          working-directory: r/kanones
           args: 'c("--no-manual", "--as-cran")'
           error-on: '"warning"'
 
@@ -94,8 +94,8 @@ jobs:
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          working-directory: r/terminus
-      - run: R CMD INSTALL r/terminus
+          working-directory: r/kanones
+      - run: R CMD INSTALL r/kanones
       - run: uv pip install -e .
       - run: python tests/crosscheck/crosscheck.py 3000
 

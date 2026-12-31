@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from terminus.years import (
+from kanones.dates.years import (
     add,
     edtf_range,
     edtf_year,

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from terminus import read, settings_from
+from kanones import read, settings_from
 
 READ = [
     # T01 years

@@ -1,4 +1,4 @@
-# The Terminus rulebook (version 0.1.0)
+# The Kanones rulebook (version 0.1.0)
 
 Every reading names the rules it used. Ranges are inclusive and in historical years
 (-350 is 350 BC; there is no year 0). Each example below is a test.

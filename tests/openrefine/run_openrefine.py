@@ -1,6 +1,6 @@
 """End-to-end test in a real OpenRefine: the date column of the gold set, read through the service.
 
-It does what a user does: starts ``terminus serve``, creates an OpenRefine project from
+It does what a user does: starts ``kanones serve``, creates an OpenRefine project from
 the gold set, adds a column by fetching ``/read?text=...`` for each date, parses the label
 and status out of the JSON with GREL, exports the project, and compares every row with
 the gold set. It starts OpenRefine (headless) and the service, and stops both at the end.
@@ -88,7 +88,7 @@ def main() -> int:
     env["REFINE_MIN_MEMORY"] = env["REFINE_MEMORY"] = "1200M"
     procs = [
         subprocess.Popen(
-            [sys.executable, "-m", "terminus.cli", "serve", "--port", str(a.service_port)],
+            [sys.executable, "-m", "kanones.cli", "serve", "--port", str(a.service_port)],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         ),
@@ -114,7 +114,7 @@ def main() -> int:
         t0 = time.time()
         wait(refine + "/command/core/get-version", 180)
         version = json.loads(http(refine + "/command/core/get-version"))["version"]
-        print(f"OpenRefine {version} up in {time.time() - t0:.0f} s; Terminus at {service}")
+        print(f"OpenRefine {version} up in {time.time() - t0:.0f} s; Kanones at {service}")
 
         def token() -> str:
             return str(json.loads(http(refine + "/command/core/get-csrf-token"))["token"])
@@ -154,7 +154,7 @@ def main() -> int:
             }
         )
         body, ctype = multipart(
-            {"project-name": "terminus-e2e", "format": "text/line-based/*sv", "options": opts},
+            {"project-name": "kanones-e2e", "format": "text/line-based/*sv", "options": opts},
             "project-file",
             dates,
         )
@@ -173,7 +173,7 @@ def main() -> int:
             project,
             {
                 "baseColumnName": "date",
-                "newColumnName": "terminus",
+                "newColumnName": "kanones",
                 "columnInsertIndex": "2",
                 "urlExpression": f'grel:"{service}/read?text=" + escape(value, "url")',
                 "onError": "store-error",
@@ -190,7 +190,7 @@ def main() -> int:
                 "add-column",
                 project,
                 {
-                    "baseColumnName": "terminus",
+                    "baseColumnName": "kanones",
                     "newColumnName": name,
                     "columnInsertIndex": "3",
                     "expression": expr,
@@ -200,7 +200,7 @@ def main() -> int:
             idle(project)
 
         exported = http(
-            f"{refine}/command/core/export-rows/terminus.csv?csrf_token={token()}",
+            f"{refine}/command/core/export-rows/kanones.csv?csrf_token={token()}",
             urllib.parse.urlencode(
                 {
                     "project": project,

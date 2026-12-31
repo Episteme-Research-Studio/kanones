@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from terminus import __version__
-from terminus.cli import main
+from kanones import __version__
+from kanones.cli import main
 
 
 def run(capsys: pytest.CaptureFixture[str], *argv: str) -> tuple[int, str, str]:
@@ -35,7 +35,7 @@ def test_parse_json(capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_parse_with_settings(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
-    s = tmp_path / "terminus.toml"
+    s = tmp_path / "kanones.toml"
     s.write_text('default_era = "BC"\n', encoding="utf-8")
     _, out, _ = run(capsys, "parse", "--settings", str(s), "4th c.")
     assert "400–301 BC" in out
@@ -72,7 +72,7 @@ def test_input_errors_are_reported_without_a_traceback(
     src.write_text("when\n350 BC\n", encoding="utf-8")
     code, _, err = run(capsys, "read", str(src), "--column", "date")
     assert code == 1
-    assert err.startswith("terminus: no column 'date'")
+    assert err.startswith("kanones: no column 'date'")
     assert "Traceback" not in err
 
 
@@ -104,10 +104,10 @@ def test_version(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as e:
         main(["--version"])
     assert e.value.code == 0
-    assert capsys.readouterr().out.strip() == f"terminus {__version__}"
+    assert capsys.readouterr().out.strip() == f"kanones {__version__}"
 
 
 def test_no_command_shows_help(capsys: pytest.CaptureFixture[str]) -> None:
     code, out, _ = run(capsys)
     assert code == 2
-    assert "usage: terminus" in out
+    assert "usage: kanones" in out

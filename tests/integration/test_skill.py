@@ -11,10 +11,10 @@ from pathlib import Path
 
 import pytest
 
-from terminus import __version__
+from kanones import __version__
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILL = ROOT / "skills" / "terminus"
+SKILL = ROOT / "skills" / "kanones"
 sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
 
@@ -42,7 +42,7 @@ def test_frontmatter_follows_the_agent_skills_specification() -> None:
 
 def test_versions_agree_everywhere() -> None:
     assert f'version: "{__version__}"' in (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    assert f"Version: {__version__}\n" in (ROOT / "r" / "terminus" / "DESCRIPTION").read_text(
+    assert f"Version: {__version__}\n" in (ROOT / "r" / "kanones" / "DESCRIPTION").read_text(
         encoding="utf-8"
     )
     assert f"version: {__version__}\n" in (ROOT / "CITATION.cff").read_text(encoding="utf-8")
@@ -62,7 +62,7 @@ def test_generated_files_are_current() -> None:
 
 def test_the_bundled_command_line_runs_on_its_own(tmp_path: Path) -> None:
     out = subprocess.run(
-        [sys.executable, "-I", str(SKILL / "scripts" / "tm.py"), "parse", "366/5"],
+        [sys.executable, "-I", str(SKILL / "scripts" / "kn.py"), "parse", "366/5"],
         capture_output=True,
         text=True,
         check=True,
@@ -75,7 +75,7 @@ def test_the_bundled_command_line_runs_on_its_own(tmp_path: Path) -> None:
 def test_the_zip_holds_the_skill(tmp_path: Path) -> None:
     z = build.write(tmp_path)
     names = set(zipfile.ZipFile(z).namelist())
-    assert {"terminus/SKILL.md", "terminus/scripts/tm.py", "terminus/references/RULES.md"} <= names
+    assert {"kanones/SKILL.md", "kanones/scripts/kn.py", "kanones/references/RULES.md"} <= names
     assert not any("__pycache__" in n for n in names)
 
 

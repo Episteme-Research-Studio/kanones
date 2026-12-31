@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from terminus import read
-from terminus.rules import BY_ID, RULES
+from kanones import read
+from kanones.rules import BY_ID, RULES
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = [(r.id, text, want) for r in RULES for text, want in r.examples]
@@ -28,12 +28,12 @@ def test_ids_run_t01_to_t16() -> None:
 
 
 def test_every_rule_id_in_the_code_is_in_the_rulebook() -> None:
-    code = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "src" / "terminus").glob("*.py"))
+    code = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "src" / "kanones").rglob("*.py"))
     assert set(re.findall(r"\bT\d\d\b", code)) <= set(BY_ID)
 
 
 def test_every_setting_named_in_the_rulebook_exists() -> None:
-    from terminus import DEFAULT
+    from kanones import DEFAULT
 
     for r in RULES:
         for s in r.settings:

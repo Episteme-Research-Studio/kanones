@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from terminus import InputError, read
-from terminus.weights import Slice, load_slices, slices_from, weights
+from kanones import InputError, read
+from kanones.dates.weights import Slice, load_slices, slices_from, weights
 
 STUDY = slices_from(
     [
